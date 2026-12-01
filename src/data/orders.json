@@ -8,7 +8,7 @@
     "totalAmount": 1998,
     "discountAmount": 200,
     "couponCode": "LIBAS200",
-    "status": "Dispatched",
+    "status": "Confirmed",
     "paymentMethod": "Razorpay (Sandbox Test)",
     "paymentStatus": "Paid",
     "razorpayOrderId": "order_test_1796105854582",
@@ -45,7 +45,8 @@
         "quantity": 1
       }
     ],
-    "updatedAt": "2026-12-01T06:19:49.405Z"
+    "updatedAt": "2026-12-01T08:10:07.717Z",
+    "paymentConfirmedAt": "2026-12-01T08:10:07.717Z"
   },
   {
     "id": "MF-75933",

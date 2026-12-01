@@ -11,20 +11,23 @@ import {
   CreditCard,
   ExternalLink,
   MapPin,
+  QrCode,
+  XCircle,
 } from 'lucide-react';
 
-const STATUS_OPTIONS = ['Confirmed', 'Packed', 'Dispatched', 'Delivered', 'Cancelled'];
+const STATUS_OPTIONS = ['Pending Verification', 'Confirmed', 'Packed', 'Dispatched', 'Delivered', 'Cancelled'];
 
 export default function OrdersManager({ showToast }) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [actingId, setActingId] = useState('');
 
-  const fetchOrders = async () => {
-    setLoading(true);
+  const fetchOrders = async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
-      const res = await fetch('/api/orders');
+      const res = await fetch('/api/orders', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         setOrders(Array.isArray(data) ? data : []);
@@ -32,13 +35,44 @@ export default function OrdersManager({ showToast }) {
     } catch (err) {
       console.error('Error fetching orders:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
   useEffect(() => {
     fetchOrders();
+    const timer = setInterval(() => fetchOrders(true), 5000);
+    return () => clearInterval(timer);
   }, []);
+
+  const handleUpiDecision = async (order, decision) => {
+    setActingId(order.id);
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: order.id,
+          action: decision === 'confirm' ? 'confirm_upi_payment' : 'reject_upi_payment',
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.order) {
+        setOrders((prev) => prev.map((o) => (o.id === order.id ? data.order : o)));
+        showToast?.(
+          decision === 'confirm'
+            ? `Payment confirmed for ${order.id}! Customer screen updated & order placed.`
+            : `Order ${order.id} marked as payment not received.`
+        );
+      } else {
+        showToast?.(data.error || 'Could not update payment confirmation', true);
+      }
+    } catch {
+      showToast?.('Network error confirming UPI payment', true);
+    } finally {
+      setActingId('');
+    }
+  };
 
   const handleStatusChange = async (order, nextStatus) => {
     try {
@@ -62,9 +96,16 @@ export default function OrdersManager({ showToast }) {
     }
   };
 
+  const pendingUpiOrders = useMemo(
+    () => orders.filter((o) => o.paymentStatus === 'Pending Verification' || o.status === 'Pending Verification'),
+    [orders]
+  );
+
   const stats = useMemo(() => {
     const total = orders.length;
-    const revenue = orders.reduce((acc, o) => acc + (Number(o.totalAmount) || 0), 0);
+    const revenue = orders
+      .filter((o) => o.paymentStatus !== 'Pending Verification' && o.paymentStatus !== 'Rejected')
+      .reduce((acc, o) => acc + (Number(o.totalAmount) || 0), 0);
     const pendingDispatch = orders.filter((o) => o.status === 'Confirmed' || o.status === 'Packed').length;
     const dispatched = orders.filter((o) => o.status === 'Dispatched' || o.status === 'Delivered').length;
     return { total, revenue, pendingDispatch, dispatched };
@@ -136,6 +177,72 @@ export default function OrdersManager({ showToast }) {
           <div className="text-2xl font-bold font-mono text-[#303030] mt-1">{stats.dispatched}</div>
         </div>
       </div>
+
+      {/* Pending Direct UPI QR Payment Confirmations */}
+      {pendingUpiOrders.length > 0 && (
+        <div className="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <QrCode className="w-5 h-5 text-amber-800" />
+              <h2 className="text-sm font-extrabold text-amber-950">
+                Pending Direct UPI Payment Confirmations ({pendingUpiOrders.length})
+              </h2>
+            </div>
+            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">
+              Auto-Checking Live
+            </span>
+          </div>
+          <p className="text-xs text-amber-900">
+            Verify payment received in <strong>priyayamini14@okicici</strong>, then click <strong>Confirm Payment Received</strong> to immediately place the order on the customer&apos;s screen.
+          </p>
+
+          <div className="space-y-2.5">
+            {pendingUpiOrders.map((po) => (
+              <div
+                key={po.id}
+                className="bg-white rounded-xl border border-amber-300 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="space-y-1 text-xs">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-mono font-extrabold text-gray-950">{po.id}</span>
+                    <span className="font-bold text-[#C9305C] font-mono text-sm">₹{po.totalAmount}</span>
+                    {po.utrNumber && (
+                      <span className="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 font-mono text-[10px] font-bold">
+                        UTR: {po.utrNumber}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-gray-800 font-semibold">
+                    {po.customerName} • <span className="font-mono">{po.customerPhone}</span>
+                  </div>
+                  <div className="text-[11px] text-gray-500">{po.shippingAddress}</div>
+                </div>
+
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <button
+                    type="button"
+                    disabled={actingId === po.id}
+                    onClick={() => handleUpiDecision(po, 'confirm')}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>{actingId === po.id ? 'Confirming...' : 'Confirm Payment Received'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={actingId === po.id}
+                    onClick={() => handleUpiDecision(po, 'reject')}
+                    className="px-3 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  >
+                    <XCircle className="w-3.5 h-3.5" />
+                    <span>Reject</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Filter Bar */}
       <div className="bg-white rounded-xl border border-[#E3E3E3] shadow-2xs overflow-hidden">
@@ -227,11 +334,24 @@ export default function OrdersManager({ showToast }) {
                     </td>
 
                     <td className="px-4 py-3 align-top">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          o.paymentStatus === 'Pending Verification'
+                            ? 'bg-amber-50 text-amber-800 border-amber-300'
+                            : o.paymentStatus === 'Rejected'
+                            ? 'bg-rose-50 text-rose-700 border-rose-200'
+                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        }`}
+                      >
                         <CheckCircle2 className="w-3 h-3" />
                         <span>{o.paymentStatus || 'Paid'}</span>
                       </span>
                       <div className="text-[10px] text-[#616161] mt-1">{o.paymentMethod}</div>
+                      {o.utrNumber && (
+                        <div className="text-[9.5px] font-mono text-indigo-700 font-semibold">
+                          UTR: {o.utrNumber}
+                        </div>
+                      )}
                       {o.razorpayPaymentId && (
                         <div className="text-[9.5px] font-mono text-gray-400 truncate max-w-[130px]">
                           {o.razorpayPaymentId}

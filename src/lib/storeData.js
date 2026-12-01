@@ -157,6 +157,125 @@ export async function triggerOrderNotification(event, order) {
   await saveSettingDoc('webhook_config', 'webhook-config.json', config);
 }
 
+async function upsertBuyerCustomer(order, sourceLabel = 'Prepaid Checkout') {
+  const cleanPhone = String(order.customerPhone || '').trim();
+  if (!cleanPhone) return;
+
+  const customers = await getCustomersList();
+  const digits = cleanPhone.replace(/\D/g, '').slice(-10);
+  const existingIdx = customers.findIndex(
+    (c) => String(c.phone || '').replace(/\D/g, '').slice(-10) === digits
+  );
+
+  if (existingIdx >= 0) {
+    const prev = customers[existingIdx];
+    customers[existingIdx] = {
+      ...prev,
+      name: order.customerName || prev.name,
+      email: order.customerEmail || prev.email,
+      lastActive: 'Just now',
+      hasAbandonedCart: false,
+      cartItems: [],
+      cartTotal: 0,
+      status: 'Order Placed',
+      ordersCount: (Number(prev.ordersCount) || 0) + 1,
+      totalSpent: (Number(prev.totalSpent) || 0) + (Number(order.totalAmount) || 0),
+    };
+  } else {
+    customers.unshift({
+      id: `cust-${Date.now()}`,
+      name: order.customerName,
+      phone: cleanPhone,
+      email: order.customerEmail || '',
+      city: 'India',
+      source: sourceLabel,
+      status: 'Order Placed',
+      ordersCount: 1,
+      totalSpent: Number(order.totalAmount) || 0,
+      lastActive: 'Just now',
+      joinedDate: new Date().toISOString().slice(0, 10),
+      hasAbandonedCart: false,
+      cartItems: [],
+      cartTotal: 0,
+    });
+  }
+  await saveCustomersList(customers);
+}
+
+export async function createPendingUpiOrder({
+  customerName,
+  customerPhone,
+  customerEmail,
+  shippingAddress,
+  totalAmount,
+  discountAmount = 0,
+  couponCode = '',
+  utrNumber = '',
+  items = [],
+}) {
+  const orders = await getOrdersList();
+  const trackingNum = `DEL${Math.floor(10000000 + Math.random() * 90000000)}IN`;
+
+  const newOrder = {
+    id: `MF-${Math.floor(10000 + Math.random() * 90000)}`,
+    customerName: String(customerName || '').trim() || 'Valued Customer',
+    customerPhone: String(customerPhone || '').trim(),
+    customerEmail: String(customerEmail || '').trim(),
+    shippingAddress: String(shippingAddress || '').trim(),
+    totalAmount: Number(totalAmount) || 0,
+    discountAmount: Number(discountAmount) || 0,
+    couponCode: couponCode || '',
+    status: 'Pending Verification',
+    paymentMethod: 'Direct UPI QR (priyayamini14@okicici)',
+    paymentStatus: 'Pending Verification',
+    upiId: 'priyayamini14@okicici',
+    utrNumber: String(utrNumber || '').trim(),
+    courier: 'Delhivery Express',
+    trackingNumber: trackingNum,
+    trackingUrl: `https://www.delhivery.com/track/package/${trackingNum}`,
+    createdAt: new Date().toISOString().replace('T', ' ').slice(0, 19),
+    items,
+  };
+
+  orders.unshift(newOrder);
+  await saveOrdersList(orders);
+  return newOrder;
+}
+
+export async function confirmPendingUpiOrder(orderId) {
+  const orders = await getOrdersList();
+  const idx = orders.findIndex((o) => o.id === orderId);
+  if (idx === -1) {
+    return { ok: false, error: 'Order not found', status: 404 };
+  }
+
+  const order = orders[idx];
+  if (order.paymentStatus === 'Paid' && order.status !== 'Pending Verification') {
+    return { ok: true, order };
+  }
+
+  const inv = await validateCartInventory(order.items || []);
+  if (!inv.ok) {
+    return { ok: false, error: inv.error, status: 409 };
+  }
+
+  const updatedOrder = {
+    ...order,
+    status: 'Confirmed',
+    paymentStatus: 'Paid',
+    paymentConfirmedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  orders[idx] = updatedOrder;
+  await saveOrdersList(orders);
+  await deductStockForItems(inv.verifiedItems);
+  await upsertBuyerCustomer(updatedOrder, 'Direct UPI QR');
+  await triggerOrderNotification('order_placed', updatedOrder);
+
+  return { ok: true, order: updatedOrder };
+}
+
 export async function recordVerifiedOrder({
   customerName,
   customerPhone,
@@ -199,50 +318,7 @@ export async function recordVerifiedOrder({
   await saveOrdersList(orders);
 
   await deductStockForItems(items);
-
-  const cleanPhone = String(customerPhone || '').trim();
-  if (cleanPhone) {
-    const customers = await getCustomersList();
-    const digits = cleanPhone.replace(/\D/g, '').slice(-10);
-    const existingIdx = customers.findIndex(
-      (c) => String(c.phone || '').replace(/\D/g, '').slice(-10) === digits
-    );
-
-    if (existingIdx >= 0) {
-      const prev = customers[existingIdx];
-      customers[existingIdx] = {
-        ...prev,
-        name: newOrder.customerName || prev.name,
-        email: newOrder.customerEmail || prev.email,
-        lastActive: 'Just now',
-        hasAbandonedCart: false,
-        cartItems: [],
-        cartTotal: 0,
-        status: 'Order Placed',
-        ordersCount: (Number(prev.ordersCount) || 0) + 1,
-        totalSpent: (Number(prev.totalSpent) || 0) + newOrder.totalAmount,
-      };
-    } else {
-      customers.unshift({
-        id: `cust-${Date.now()}`,
-        name: newOrder.customerName,
-        phone: cleanPhone,
-        email: newOrder.customerEmail,
-        city: 'India',
-        source: 'Razorpay Checkout',
-        status: 'Order Placed',
-        ordersCount: 1,
-        totalSpent: newOrder.totalAmount,
-        lastActive: 'Just now',
-        joinedDate: new Date().toISOString().slice(0, 10),
-        hasAbandonedCart: false,
-        cartItems: [],
-        cartTotal: 0,
-      });
-    }
-    await saveCustomersList(customers);
-  }
-
+  await upsertBuyerCustomer(newOrder, 'Razorpay Checkout');
   await triggerOrderNotification('order_placed', newOrder);
   return newOrder;
 }

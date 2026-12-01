@@ -24,6 +24,11 @@ import {
   Minus,
   Sparkles,
   X,
+  QrCode,
+  Copy,
+  Check,
+  Clock,
+  RefreshCw,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 
@@ -78,9 +83,15 @@ export default function KwikCheckoutPage() {
 
   // Payment & Completion states
   const [upiId, setUpiId] = useState('');
+  const [utrNumber, setUtrNumber] = useState('');
+  const [upiIdCopied, setUpiIdCopied] = useState(false);
+  const [showQrModal, setShowQrModal] = useState(true);
+  const [razorpayLive, setRazorpayLive] = useState(false);
   const [paying, setPaying] = useState(false);
   const [paymentError, setPaymentError] = useState('');
   const [sandboxOrder, setSandboxOrder] = useState(null);
+  const [pendingUpiOrder, setPendingUpiOrder] = useState(null); // { orderId, totalAmount, rejected?: boolean }
+  const [paymentJustConfirmed, setPaymentJustConfirmed] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState(null);
 
   // Compute MRP savings across items
@@ -302,7 +313,92 @@ export default function KwikCheckoutPage() {
     return false;
   };
 
-  // Start Prepaid Razorpay Flow (UPI / Cards / Wallets / Netbanking — NO COD)
+  // Check Razorpay config status & poll pending UPI QR confirmation
+  useEffect(() => {
+    fetch('/api/payment/razorpay/order')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.configured) setRazorpayLive(true);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!pendingUpiOrder?.orderId || pendingUpiOrder.rejected) return;
+    const interval = setInterval(async () => {
+      try {
+        const res = await fetch(
+          `/api/payment/upi-qr?orderId=${encodeURIComponent(pendingUpiOrder.orderId)}`,
+          { cache: 'no-store' }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.confirmed && data.order) {
+          clearInterval(interval);
+          setPaymentJustConfirmed(true);
+          clearCart();
+          try {
+            localStorage.removeItem('minisfind_checkout_coupon');
+          } catch {}
+          setTimeout(() => {
+            setPendingUpiOrder(null);
+            setPaymentJustConfirmed(false);
+            setConfirmedOrder(data.order);
+          }, 1200);
+        } else if (data.rejected) {
+          clearInterval(interval);
+          setPendingUpiOrder((prev) => (prev ? { ...prev, rejected: true } : null));
+        }
+      } catch {}
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [pendingUpiOrder?.orderId, pendingUpiOrder?.rejected]);
+
+  // Direct UPI QR submission -> awaits owner confirmation in /admin
+  const handleSubmitDirectUpiPayment = async () => {
+    setPaymentError('');
+    if (cart.length === 0) return;
+
+    const digits = phoneInput.replace(/\D/g, '').slice(-10);
+    if (digits.length !== 10 || !hasValidAddress) {
+      setEditingAddress(true);
+      setPaymentError('Please complete your Delivery Address and 6-digit Pincode first.');
+      return;
+    }
+
+    setPaying(true);
+    try {
+      const res = await fetch('/api/payment/upi-qr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: cart,
+          couponCode: appliedCoupon,
+          customerName: fullName.trim(),
+          customerPhone: `+91 ${digits}`,
+          customerEmail: email.trim(),
+          shippingAddress: formattedFullAddress,
+          utrNumber: utrNumber.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setPaymentError(data.error || 'Could not submit UPI payment.');
+      } else {
+        setPendingUpiOrder({
+          orderId: data.orderId,
+          totalAmount: data.totalAmount,
+          rejected: false,
+        });
+      }
+    } catch {
+      setPaymentError('Network error submitting payment.');
+    } finally {
+      setPaying(false);
+    }
+  };
+
+  // Start Prepaid Razorpay Flow (or Direct UPI QR when Razorpay is on hold)
   const startRazorpayCheckout = async (preferredMethodLabel = 'Prepaid') => {
     setPaymentError('');
     if (cart.length === 0) return;
@@ -311,6 +407,11 @@ export default function KwikCheckoutPage() {
     if (digits.length !== 10 || !hasValidAddress) {
       setEditingAddress(true);
       setPaymentError('Please complete your Delivery Address and 6-digit Pincode first.');
+      return;
+    }
+
+    if (!razorpayLive) {
+      setShowQrModal(true);
       return;
     }
 
@@ -390,6 +491,72 @@ export default function KwikCheckoutPage() {
       setPaying(false);
     }
   };
+
+  // Waiting for Admin UPI Payment Confirmation Screen (Auto-updates live!)
+  if (pendingUpiOrder) {
+    return (
+      <div className="min-h-screen bg-[#F5F6F8] py-8 px-4 flex items-center justify-center">
+        <div className="w-full max-w-[440px] bg-white rounded-3xl border border-gray-200 shadow-xl p-6 sm:p-8 text-center space-y-5">
+          {paymentJustConfirmed ? (
+            <>
+              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto animate-bounce">
+                <CheckCircle2 className="w-9 h-9" />
+              </div>
+              <h1 className="text-2xl font-extrabold text-emerald-700">Payment Received!</h1>
+              <p className="text-xs text-gray-600">Placing your order and generating tracking...</p>
+            </>
+          ) : pendingUpiOrder.rejected ? (
+            <>
+              <div className="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <AlertCircle className="w-9 h-9" />
+              </div>
+              <h1 className="text-xl font-extrabold text-gray-950">Payment Not Received Yet</h1>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                We could not verify your ₹{pendingUpiOrder.totalAmount} UPI transfer for order{' '}
+                <strong className="font-mono">{pendingUpiOrder.orderId}</strong>. Please scan the QR code again or retry.
+              </p>
+              <button
+                type="button"
+                onClick={() => setPendingUpiOrder(null)}
+                className="w-full py-3 rounded-xl bg-[#C9305C] hover:bg-[#b0224d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+              >
+                Retry UPI Payment
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+                <Clock className="w-8 h-8 animate-pulse" />
+              </div>
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                  Verifying Payment
+                </span>
+                <h1 className="text-xl font-extrabold text-gray-950 mt-3">
+                  Waiting for Store Confirmation
+                </h1>
+                <p className="text-xs text-gray-500 mt-1">
+                  Order Ref: <strong className="font-mono text-gray-900">{pendingUpiOrder.orderId}</strong> • Amount:{' '}
+                  <strong className="font-mono text-[#C9305C]">₹{pendingUpiOrder.totalAmount}</strong>
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 text-xs text-gray-700 space-y-2">
+                <div className="flex items-center justify-center gap-2 font-bold text-gray-900">
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#C9305C]" />
+                  <span>Auto-checking live confirmation...</span>
+                </div>
+                <p className="text-[11px] text-gray-500 leading-relaxed">
+                  Please stay on this page. As soon as our team confirms receipt in{' '}
+                  <strong className="font-mono">priyayamini14@okicici</strong>, this page will automatically confirm &ldquo;Payment Received&rdquo; and place your order.
+                </p>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   // Order Confirmed Screen
   if (confirmedOrder) {
@@ -948,10 +1115,92 @@ export default function KwikCheckoutPage() {
                   </div>
                 )}
 
-                {/* PAYMENT OPTIONS SECTION (Prepaid via Razorpay — NO COD) */}
+                {/* PAYMENT OPTIONS SECTION (Direct UPI QR — NO COD) */}
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 px-1 pt-1">
-                  PAYMENT OPTIONS (PREPAID VIA RAZORPAY)
+                  PAYMENT OPTIONS (DIRECT UPI QR • PREPAID)
                 </div>
+
+                {/* DIRECT UPI QR PAYMENT CARD (yamini narasimhan • priyayamini14@okicici) */}
+                {showQrModal && (
+                  <div className="bg-white rounded-2xl border-2 border-[#C9305C] shadow-md overflow-hidden">
+                    <div className="bg-gradient-to-r from-[#12040B] to-[#C9305C] text-white px-4 py-2.5 flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-xs font-bold">
+                        <QrCode className="w-4 h-4" />
+                        <span>Scan &amp; Pay Directly via UPI</span>
+                      </div>
+                      <span className="font-mono text-sm font-extrabold">₹{finalTotal}</span>
+                    </div>
+
+                    <div className="p-4 flex flex-col items-center text-center space-y-3">
+                      <div className="p-2 rounded-2xl bg-[#F4F6FB] border border-gray-200 shadow-xs w-full max-w-[260px]">
+                        <img
+                          src="/images/upi-qr-yamini.jpg"
+                          alt="Scan to pay yamini narasimhan via UPI"
+                          className="w-full h-auto rounded-xl object-contain"
+                        />
+                      </div>
+
+                      <div className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-2 text-xs">
+                        <div className="text-left min-w-0">
+                          <span className="text-[10px] uppercase font-bold text-gray-500 block">
+                            Payee: yamini narasimhan
+                          </span>
+                          <span className="font-mono font-bold text-gray-900 truncate block">
+                            priyayamini14@okicici
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText('priyayamini14@okicici');
+                              setUpiIdCopied(true);
+                              setTimeout(() => setUpiIdCopied(false), 2000);
+                            } catch {}
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-[11px] font-bold text-gray-900 flex items-center gap-1 cursor-pointer flex-shrink-0"
+                        >
+                          {upiIdCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                          <span>{upiIdCopied ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+
+                      <a
+                        href={`upi://pay?pa=priyayamini14@okicici&pn=yamini%20narasimhan&am=${finalTotal}&cu=INR&tn=MinisFind%20Order`}
+                        className="w-full py-2.5 rounded-xl border border-[#C9305C] bg-rose-50 hover:bg-rose-100 text-[#C9305C] text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      >
+                        <Smartphone className="w-4 h-4" />
+                        <span>Open Installed UPI App to Pay ₹{finalTotal}</span>
+                      </a>
+
+                      <div className="w-full pt-2 border-t border-gray-100 space-y-2.5 text-left">
+                        <label className="text-[11px] font-bold text-gray-700 block">
+                          After paying ₹{finalTotal}, enter UTR / Ref No. (optional) &amp; confirm below:
+                        </label>
+                        <input
+                          type="text"
+                          value={utrNumber}
+                          onChange={(e) => setUtrNumber(e.target.value)}
+                          placeholder="12-digit UPI UTR / Transaction ID (optional)"
+                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-[#C9305C]"
+                        />
+                        <button
+                          type="button"
+                          disabled={paying}
+                          onClick={handleSubmitDirectUpiPayment}
+                          className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>
+                            {paying
+                              ? 'Submitting Confirmation...'
+                              : `I Have Paid ₹${finalTotal} — Confirm Order`}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* UPI Quick Apps Card */}
                 <div className="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
@@ -1086,43 +1335,46 @@ export default function KwikCheckoutPage() {
                   </div>
                 </div>
 
-                {/* Cards, Wallets, Netbanking (No COD) */}
-                {[
-                  { icon: CreditCard, label: 'Debit / Credit Cards', sub: 'Visa, Mastercard, RuPay' },
-                  { icon: Wallet, label: 'Wallets', sub: 'PhonePe, Paytm, Amazon Pay, Freecharge' },
-                  { icon: Building2, label: 'Netbanking', sub: 'HDFC, ICICI, SBI, Axis & 50+ Banks' },
-                ].map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    disabled={paying}
-                    onClick={() => startRazorpayCheckout(opt.label)}
-                    className="w-full bg-white rounded-2xl border border-gray-200 hover:border-gray-400 p-4 flex items-center justify-between text-left shadow-xs transition cursor-pointer disabled:opacity-50"
-                  >
-                    <div className="flex items-center gap-3">
-                      <opt.icon className="w-4 h-4 text-gray-700" />
-                      <div>
-                        <span className="text-xs font-bold text-gray-900 block">{opt.label}</span>
-                        <span className="text-[10px] text-gray-500">{opt.sub}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5 font-mono text-xs font-extrabold text-gray-950">
-                      <span>₹{finalTotal}</span>
-                      <ChevronRight className="w-4 h-4 text-gray-400" />
-                    </div>
-                  </button>
-                ))}
+                {/* Cards, Wallets, Netbanking (Shown automatically when Razorpay Live keys are added) */}
+                {razorpayLive && (
+                  <>
+                    {[
+                      { icon: CreditCard, label: 'Debit / Credit Cards', sub: 'Visa, Mastercard, RuPay' },
+                      { icon: Wallet, label: 'Wallets', sub: 'PhonePe, Paytm, Amazon Pay, Freecharge' },
+                      { icon: Building2, label: 'Netbanking', sub: 'HDFC, ICICI, SBI, Axis & 50+ Banks' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        disabled={paying}
+                        onClick={() => startRazorpayCheckout(opt.label)}
+                        className="w-full bg-white rounded-2xl border border-gray-200 hover:border-gray-400 p-4 flex items-center justify-between text-left shadow-xs transition cursor-pointer disabled:opacity-50"
+                      >
+                        <div className="flex items-center gap-3">
+                          <opt.icon className="w-4 h-4 text-gray-700" />
+                          <div>
+                            <span className="text-xs font-bold text-gray-900 block">{opt.label}</span>
+                            <span className="text-[10px] text-gray-500">{opt.sub}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 font-mono text-xs font-extrabold text-gray-950">
+                          <span>₹{finalTotal}</span>
+                          <ChevronRight className="w-4 h-4 text-gray-400" />
+                        </div>
+                      </button>
+                    ))}
 
-                {/* Sticky Primary Pay CTA */}
-                <button
-                  type="button"
-                  disabled={paying}
-                  onClick={() => startRazorpayCheckout('Razorpay Prepaid')}
-                  className="w-full py-4 rounded-2xl bg-[#C9305C] hover:bg-[#b0224d] text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#C9305C]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{paying ? 'Opening Razorpay...' : `Pay ₹${finalTotal} Securely via Razorpay`}</span>
-                </button>
+                    <button
+                      type="button"
+                      disabled={paying}
+                      onClick={() => startRazorpayCheckout('Razorpay Prepaid')}
+                      className="w-full py-4 rounded-2xl bg-[#C9305C] hover:bg-[#b0224d] text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#C9305C]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      <span>{paying ? 'Opening Razorpay...' : `Pay ₹${finalTotal} Securely via Razorpay`}</span>
+                    </button>
+                  </>
+                )}
 
                 {/* Logged in user status footer */}
                 {loggedInUser && (
