@@ -1,9 +1,37 @@
 [
   {
+    "id": "cust-1796126517610",
+    "name": "Riya",
+    "phone": "+91 9876543210",
+    "email": "",
+    "city": "India",
+    "source": "Mobile OTP Login",
+    "status": "Verified Member",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "Just now",
+    "joinedDate": "2026-12-01",
+    "otpVerified": true
+  },
+  {
+    "id": "cust-1796114905913",
+    "name": "Mini's Find Member",
+    "phone": "+91 1234567890",
+    "email": "",
+    "city": "India",
+    "source": "Mobile OTP Login",
+    "status": "Verified Member",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "Just now",
+    "joinedDate": "2026-12-01",
+    "otpVerified": true
+  },
+  {
     "id": "cust-1796105890780",
-    "name": "Riyaan",
+    "name": "Riyaan R",
     "phone": "+91 9206955756",
-    "email": "rajkumar@getmason.io",
+    "email": "raajkumar14794@gmail.com",
     "city": "Coimbatore",
     "source": "Kwik Checkout Address",
     "status": "Cart Abandoned",
@@ -14,33 +42,20 @@
     "hasAbandonedCart": true,
     "cartItems": [
       {
-        "key": "suit-chanderi-emerald-set-3XL-Emerald Green",
-        "id": "suit-chanderi-emerald-set",
-        "name": "3-Piece Chanderi Zari Kurta, Pant & Dupatta Set - Emerald Green",
-        "slug": "chanderi-zari-kurta-pant-dupatta-set-emerald",
-        "price": 1499,
-        "originalPrice": 2999,
-        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
-        "category": "churidars",
-        "size": "3XL",
-        "color": "Emerald Green",
-        "quantity": 1
-      },
-      {
-        "key": "kurti-peach-floral-anarkali-L-Powder Blue",
+        "key": "kurti-peach-floral-anarkali-L-Peach Blossom",
         "id": "kurti-peach-floral-anarkali",
         "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
         "slug": "peach-floral-block-print-anarkali-kurti",
-        "price": 699,
+        "price": 1,
         "originalPrice": 1399,
         "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
         "category": "kurtis",
         "size": "L",
-        "color": "Powder Blue",
+        "color": "Peach Blossom",
         "quantity": 1
       }
     ],
-    "cartTotal": 1998,
+    "cartTotal": 1,
     "otpVerified": true
   },
   {

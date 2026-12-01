@@ -48,6 +48,25 @@ function FieldVisibilityToggle({ visible, onToggle, label }) {
   );
 }
 
+const DEFAULT_KOSKII_HOME = {
+  promoBanner: 'Save More ! Use: FLASH5 for extra 5% discount on ₹1990+',
+  saleTitle: 'Festive Special',
+  categories: [
+    { title: 'SAREES', image: '/images/cat-sarees.png', href: '/collections/sarees' },
+    { title: 'KURTA SETS', image: '/images/cat-kurta-sets.png', href: '/collections/kurtis' },
+    { title: 'DRESS MATERIALS', image: '/images/cat-dress-materials.png', href: '/collections/festive' },
+    { title: 'LEHENGAS', image: '/images/cat-lehengas.png', href: '/collections/lehengas' },
+    { title: 'SHIMMER SHAPERS', image: '/images/cat-shapers.png', href: '/collections/sarees' },
+  ],
+  weddingCards: [
+    { id: 'bride', title: 'The Bride', subtitle: 'Made For Big Day', image: '/images/wedding-bride.jpg', href: '/collections/lehengas' },
+    { id: 'bridesmaid', title: 'The Bridesmaid', subtitle: "For The Bride's Crew", image: '/images/wedding-bridesmaid.jpg', href: '/collections/sarees' },
+    { id: 'family', title: 'The Family', subtitle: 'For Every Family Celebration', image: '/images/wedding-family.jpg', href: '/collections/festive' },
+    { id: 'guest', title: 'Wedding Guest Edit', subtitle: 'Looks For Every Function', image: '/images/wedding-guest.jpg', href: '/collections/kurtis' },
+  ],
+  sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+};
+
 export default function BannerEditor({ showToast }) {
   const [config, setConfig] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -60,10 +79,16 @@ export default function BannerEditor({ showToast }) {
   const loadConfig = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/config');
+      const res = await fetch('/api/config', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        setConfig(data);
+        setConfig({
+          ...data,
+          koskiiHome: {
+            ...DEFAULT_KOSKII_HOME,
+            ...(data.koskiiHome || {}),
+          },
+        });
       } else {
         showToast?.('Failed to load site banner configuration', true);
       }
@@ -1020,6 +1045,234 @@ export default function BannerEditor({ showToast }) {
           ))}
         </div>
       </div>
+
+      {/* SECTION 4: HOMEPAGE SCALLOPED CATEGORY CUTOUTS */}
+      {config.koskiiHome && (
+        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div className="border-b border-gray-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase">
+                4. Homepage Category Cutouts
+              </h3>
+              <p className="text-xs text-gray-500 mt-1">
+                Edit category labels, collection links, or upload new scalloped images.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setConfig((prev) => ({
+                  ...prev,
+                  koskiiHome: {
+                    ...prev.koskiiHome,
+                    categories: [
+                      ...(prev.koskiiHome?.categories || []),
+                      { title: 'NEW CATEGORY', image: '/images/cat-sarees.png', href: '/collections/all' },
+                    ],
+                  },
+                }))
+              }
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-800 uppercase tracking-wider transition"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Category</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {config.koskiiHome.categories?.map((cat, idx) => (
+              <div key={idx} className="p-4 rounded-2xl border border-gray-200 bg-gray-50/70 space-y-3">
+                <div className="flex items-center gap-3">
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    className="w-14 h-16 object-contain bg-white border border-gray-200 p-0.5 flex-shrink-0"
+                  />
+                  <div className="flex-1 min-w-0 space-y-1.5">
+                    <input
+                      type="text"
+                      value={cat.title || ''}
+                      onChange={(e) => {
+                        const next = [...config.koskiiHome.categories];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        setConfig({ ...config, koskiiHome: { ...config.koskiiHome, categories: next } });
+                      }}
+                      placeholder="Category Name"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-bold uppercase text-gray-900"
+                    />
+                    <input
+                      type="text"
+                      value={cat.href || ''}
+                      onChange={(e) => {
+                        const next = [...config.koskiiHome.categories];
+                        next[idx] = { ...next[idx], href: e.target.value };
+                        setConfig({ ...config, koskiiHome: { ...config.koskiiHome, categories: next } });
+                      }}
+                      placeholder="/collections/sarees"
+                      className="w-full px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-[11px] font-mono text-gray-700"
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = (ev) => {
+                        const next = [...config.koskiiHome.categories];
+                        next[idx] = { ...next[idx], image: ev.target?.result };
+                        setConfig({ ...config, koskiiHome: { ...config.koskiiHome, categories: next } });
+                        showToast?.(`Category ${cat.title} image updated!`);
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                    className="flex-1 text-[11px] text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-brand-dark file:text-white cursor-pointer"
+                  />
+                  {config.koskiiHome.categories.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = config.koskiiHome.categories.filter((_, i) => i !== idx);
+                        setConfig({ ...config, koskiiHome: { ...config.koskiiHome, categories: next } });
+                      }}
+                      className="p-1.5 text-gray-400 hover:text-red-500"
+                      title="Remove category"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* SECTION 5: WEDDING & FESTIVE COLLECTION (4 CARDS) */}
+      {config.koskiiHome && (
+        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div className="border-b border-gray-100 pb-4">
+            <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase">
+              5. Wedding &amp; Festive Collection Cards (4 Tiles)
+            </h3>
+            <p className="text-xs text-gray-500 mt-1">
+              Edit title, subtitle, link, or portrait photo for each Wedding &amp; Festive card.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {config.koskiiHome.weddingCards?.map((card, idx) => (
+              <div key={card.id || idx} className="p-4 rounded-2xl border border-gray-200 bg-gray-50/70 flex gap-3.5">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-20 h-28 object-cover border border-gray-200 flex-shrink-0"
+                />
+                <div className="flex-1 min-w-0 space-y-2">
+                  <input
+                    type="text"
+                    value={card.title || ''}
+                    onChange={(e) => {
+                      const next = [...config.koskiiHome.weddingCards];
+                      next[idx] = { ...next[idx], title: e.target.value };
+                      setConfig({ ...config, koskiiHome: { ...config.koskiiHome, weddingCards: next } });
+                    }}
+                    placeholder="Card Title"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-bold text-gray-900"
+                  />
+                  <input
+                    type="text"
+                    value={card.subtitle || ''}
+                    onChange={(e) => {
+                      const next = [...config.koskiiHome.weddingCards];
+                      next[idx] = { ...next[idx], subtitle: e.target.value };
+                      setConfig({ ...config, koskiiHome: { ...config.koskiiHome, weddingCards: next } });
+                    }}
+                    placeholder="Subtitle"
+                    className="w-full px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-xs text-gray-700"
+                  />
+                  <input
+                    type="text"
+                    value={card.href || ''}
+                    onChange={(e) => {
+                      const next = [...config.koskiiHome.weddingCards];
+                      next[idx] = { ...next[idx], href: e.target.value };
+                      setConfig({ ...config, koskiiHome: { ...config.koskiiHome, weddingCards: next } });
+                    }}
+                    placeholder="/collections/lehengas"
+                    className="w-full px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-[11px] font-mono text-gray-600"
+                  />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = (ev) => {
+                        const next = [...config.koskiiHome.weddingCards];
+                        next[idx] = { ...next[idx], image: ev.target?.result };
+                        setConfig({ ...config, koskiiHome: { ...config.koskiiHome, weddingCards: next } });
+                        showToast?.(`Wedding card "${card.title}" photo updated!`);
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                    className="w-full text-[11px] text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-brand-dark file:text-white cursor-pointer"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* SECTION 6: PROMO BANNER STRIP & SHOP BY SIZES */}
+      {config.koskiiHome && (
+        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-4">
+          <div className="border-b border-gray-100 pb-3">
+            <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase">
+              6. Promo Strip &amp; Sale Countdown Text
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Promo Strip Copy (Under Hero)
+              </label>
+              <input
+                type="text"
+                value={config.koskiiHome.promoBanner || ''}
+                onChange={(e) =>
+                  setConfig({
+                    ...config,
+                    koskiiHome: { ...config.koskiiHome, promoBanner: e.target.value },
+                  })
+                }
+                className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-900"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Countdown Strip Script Title
+              </label>
+              <input
+                type="text"
+                value={config.koskiiHome.saleTitle || ''}
+                onChange={(e) =>
+                  setConfig({
+                    ...config,
+                    koskiiHome: { ...config.koskiiHome, saleTitle: e.target.value },
+                  })
+                }
+                className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-900"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Bottom Sticky Save Bar */}
       <div className="sticky bottom-6 z-20 bg-gray-950 text-white p-4 sm:p-5 rounded-2xl shadow-2xl flex items-center justify-between gap-4 border border-white/10 backdrop-blur-md">

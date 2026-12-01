@@ -94,6 +94,8 @@ export default function KwikCheckoutPage() {
   const [pendingUpiOrder, setPendingUpiOrder] = useState(null); // { orderId, totalAmount, rejected?: boolean }
   const [paymentJustConfirmed, setPaymentJustConfirmed] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState(null);
+  const [clubPointsBalance, setClubPointsBalance] = useState(0);
+  const [useClubPoints, setUseClubPoints] = useState(false);
 
   // Compute MRP savings across items
   const totalMrp = cart.reduce(
@@ -101,8 +103,11 @@ export default function KwikCheckoutPage() {
     0
   );
   const catalogSavings = Math.max(0, totalMrp - subtotal);
-  const totalSavings = catalogSavings + appliedDiscount;
-  const finalTotal = Math.max(0, subtotal - appliedDiscount);
+  const clubPointsDiscount = useClubPoints
+    ? Math.min(clubPointsBalance, Math.max(0, subtotal - appliedDiscount - 1))
+    : 0;
+  const totalSavings = catalogSavings + appliedDiscount + clubPointsDiscount;
+  const finalTotal = Math.max(0, subtotal - appliedDiscount - clubPointsDiscount);
 
   const applyCouponByCode = (rawCode, currentSubtotal = subtotal) => {
     const code = String(rawCode || '').trim().toUpperCase();
@@ -325,6 +330,21 @@ export default function KwikCheckoutPage() {
   }, []);
 
   useEffect(() => {
+    const digits = phoneInput.replace(/\D/g, '').slice(-10);
+    if (digits.length !== 10) {
+      setClubPointsBalance(0);
+      setUseClubPoints(false);
+      return;
+    }
+    fetch(`/api/club?phone=${encodeURIComponent(digits)}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        setClubPointsBalance(Number(d?.balance) || 0);
+      })
+      .catch(() => {});
+  }, [phoneInput]);
+
+  useEffect(() => {
     if (!pendingUpiOrder?.orderId || pendingUpiOrder.rejected) return;
     const interval = setInterval(async () => {
       try {
@@ -375,6 +395,7 @@ export default function KwikCheckoutPage() {
         body: JSON.stringify({
           items: cart,
           couponCode: appliedCoupon,
+          useClubPoints,
           customerName: fullName.trim(),
           customerPhone: `+91 ${digits}`,
           customerEmail: email.trim(),
@@ -399,16 +420,23 @@ export default function KwikCheckoutPage() {
     }
   };
 
-  // Open installed UPI apps in strict priority: GPay -> PhonePe -> CRED -> Paytm (avoids WhatsApp upi:// hijack on iOS)
-  const openUpiAppWithPriority = (specificApp = null) => {
+  // Copy UPI ID first & open GPay -> PhonePe -> CRED -> Paytm app home (avoids NPCI personal-UPI ?pa= security decline)
+  const openUpiAppWithPriority = async (specificApp = null) => {
     if (typeof window === 'undefined') return;
     setUpiLaunchStatus('');
-    const params = `pa=priyayamini14@okicici&pn=yamini%20narasimhan&am=${finalTotal}&cu=INR&tn=MinisFind%20Order`;
+    try {
+      await navigator.clipboard.writeText('priyayamini14@okicici');
+      setUpiIdCopied(true);
+      setTimeout(() => setUpiIdCopied(false), 3000);
+    } catch {}
+
+    // Notice: NPCI blocks browser intent URLs carrying ?pa= for personal (@okicici) handles.
+    // Launching the app scheme cleanly + copying priyayamini14@okicici lets shoppers paste UPI ID or upload saved QR with zero security block.
     const schemeMap = {
-      'G Pay': { name: 'Google Pay', url: `tez://upi/pay?${params}` },
-      'PhonePe': { name: 'PhonePe', url: `phonepe://pay?${params}` },
-      'CRED': { name: 'CRED', url: `credpay://upi/pay?${params}` },
-      'Paytm': { name: 'Paytm', url: `paytmmp://pay?${params}` },
+      'G Pay': { name: 'Google Pay', url: 'tez://' },
+      'PhonePe': { name: 'PhonePe', url: 'phonepe://' },
+      'CRED': { name: 'CRED', url: 'credpay://' },
+      'Paytm': { name: 'Paytm', url: 'paytmmp://' },
     };
 
     const priorityQueue = specificApp && schemeMap[specificApp]
@@ -431,7 +459,6 @@ export default function KwikCheckoutPage() {
       if (document.hidden || document.visibilityState === 'hidden') {
         cleanup();
       } else {
-        // Window blurred because native iOS/Android app prompt opened
         switchedAway = true;
         if (timerId) clearTimeout(timerId);
       }
@@ -446,14 +473,14 @@ export default function KwikCheckoutPage() {
         if (!switchedAway && stepIndex >= priorityQueue.length) {
           cleanup();
           setUpiLaunchStatus(
-            'Could not auto-open GPay / PhonePe / CRED. Please scan the QR code above or tap Copy UPI ID.'
+            'UPI ID priyayamini14@okicici copied! Open GPay / PhonePe / CRED or scan/upload the QR code above.'
           );
         }
         return;
       }
 
       const target = priorityQueue[stepIndex];
-      setUpiLaunchStatus(`Opening ${target.name}...`);
+      setUpiLaunchStatus(`Copied UPI ID • Opening ${target.name}...`);
       window.location.href = target.url;
       stepIndex += 1;
 
@@ -468,7 +495,7 @@ export default function KwikCheckoutPage() {
           if (!switchedAway && !document.hidden) {
             cleanup();
             setUpiLaunchStatus(
-              `If ${target.name} did not open, scan the QR code above or tap Copy UPI ID.`
+              `UPI ID priyayamini14@okicici copied! Paste in ${target.name} or scan the QR above to pay ₹${finalTotal}.`
             );
           }
         }, 1600);
@@ -508,6 +535,7 @@ export default function KwikCheckoutPage() {
         body: JSON.stringify({
           items: cart,
           couponCode: appliedCoupon,
+          useClubPoints,
           customerName: fullName.trim(),
           customerPhone: `+91 ${digits}`,
           customerEmail: email.trim(),
@@ -547,7 +575,7 @@ export default function KwikCheckoutPage() {
           contact: digits,
           email: email.trim(),
         },
-        theme: { color: '#C9305C' },
+        theme: { color: '#FC6295' },
         handler: async function (response) {
           setPaying(true);
           await completeVerifiedPayment({
@@ -595,7 +623,7 @@ export default function KwikCheckoutPage() {
               <div className="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
                 <AlertCircle className="w-9 h-9" />
               </div>
-              <h1 className="text-xl font-extrabold text-gray-950">Payment Not Received Yet</h1>
+              <h1 className="text-xl font-extrabold text-[#786762]">Payment Not Received Yet</h1>
               <p className="text-xs text-gray-600 leading-relaxed">
                 We could not verify your ₹{pendingUpiOrder.totalAmount} UPI transfer for order{' '}
                 <strong className="font-mono">{pendingUpiOrder.orderId}</strong>. Please scan the QR code again or retry.
@@ -603,7 +631,7 @@ export default function KwikCheckoutPage() {
               <button
                 type="button"
                 onClick={() => setPendingUpiOrder(null)}
-                className="w-full py-3 rounded-xl bg-[#C9305C] hover:bg-[#b0224d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="w-full py-3 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
               >
                 Retry UPI Payment
               </button>
@@ -617,18 +645,18 @@ export default function KwikCheckoutPage() {
                 <span className="text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                   Verifying Payment
                 </span>
-                <h1 className="text-xl font-extrabold text-gray-950 mt-3">
+                <h1 className="text-xl font-extrabold text-[#786762] mt-3">
                   Waiting for Store Confirmation
                 </h1>
                 <p className="text-xs text-gray-500 mt-1">
                   Order Ref: <strong className="font-mono text-gray-900">{pendingUpiOrder.orderId}</strong> • Amount:{' '}
-                  <strong className="font-mono text-[#C9305C]">₹{pendingUpiOrder.totalAmount}</strong>
+                  <strong className="font-mono text-[#FC6295]">₹{pendingUpiOrder.totalAmount}</strong>
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 text-xs text-gray-700 space-y-2">
                 <div className="flex items-center justify-center gap-2 font-bold text-gray-900">
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#C9305C]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#FC6295]" />
                   <span>Auto-checking live confirmation...</span>
                 </div>
                 <p className="text-[11px] text-gray-500 leading-relaxed">
@@ -655,7 +683,7 @@ export default function KwikCheckoutPage() {
             <span className="text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               Payment Successful
             </span>
-            <h1 className="text-2xl font-extrabold text-gray-950 mt-3">
+            <h1 className="text-2xl font-extrabold text-[#786762] mt-3">
               Thank You, {confirmedOrder.customerName}!
             </h1>
             <p className="text-xs text-gray-500 mt-1 font-mono">
@@ -684,7 +712,7 @@ export default function KwikCheckoutPage() {
           <div className="space-y-2.5 pt-2">
             <Link
               href="/track-order"
-              className="w-full py-3 rounded-xl bg-gray-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center transition"
+              className="w-full py-3 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center transition"
             >
               Track Shipment
             </Link>
@@ -701,8 +729,8 @@ export default function KwikCheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-gray-900">
-      <div className="max-w-[460px] mx-auto min-h-screen bg-[#F5F6F8] flex flex-col shadow-sm">
+    <div className="min-h-screen bg-[#FAF6F2] text-[#786762]">
+      <div className="max-w-[460px] mx-auto min-h-screen bg-[#FAF6F2] flex flex-col shadow-sm">
         {/* Top Kwik Brand Bar */}
         <header className="bg-white px-4 py-3.5 border-b border-gray-200 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-2.5">
@@ -714,7 +742,7 @@ export default function KwikCheckoutPage() {
               <ChevronLeft className="w-5 h-5" />
             </Link>
             <div className="border border-gray-200 px-2.5 py-1 rounded-md bg-white">
-              <span className="font-extrabold tracking-[0.18em] text-xs uppercase text-gray-950">
+              <span className="font-extrabold tracking-[0.18em] text-xs uppercase text-[#786762]">
                 MINI&apos;S FIND
               </span>
             </div>
@@ -730,7 +758,7 @@ export default function KwikCheckoutPage() {
         <div
           className={`px-4 py-2 text-center text-xs font-bold text-white ${
             isStepReadyForPayment
-              ? 'bg-gradient-to-r from-[#EA580C] to-[#C9305C]'
+              ? 'bg-gradient-to-r from-[#FC6295] to-[#FC6295]'
               : 'bg-gray-950'
           }`}
         >
@@ -749,7 +777,7 @@ export default function KwikCheckoutPage() {
             <p className="text-xs text-gray-500">Add kurtis, sarees, or accessories to proceed to checkout.</p>
             <Link
               href="/"
-              className="px-6 py-3 rounded-xl bg-[#C9305C] text-white text-xs font-bold uppercase tracking-wider"
+              className="px-6 py-3 rounded-xl bg-[#FC6295] text-white text-xs font-bold uppercase tracking-wider"
             >
               Explore Collections
             </Link>
@@ -784,7 +812,7 @@ export default function KwikCheckoutPage() {
                       {totalMrp > finalTotal && (
                         <span className="text-[11px] text-gray-400 line-through">₹{totalMrp}</span>
                       )}
-                      <span className="text-sm font-extrabold text-gray-950">₹{finalTotal}</span>
+                      <span className="text-sm font-extrabold text-[#786762]">₹{finalTotal}</span>
                     </div>
                   </div>
                   {summaryOpen ? (
@@ -823,7 +851,7 @@ export default function KwikCheckoutPage() {
                               <Plus className="w-2.5 h-2.5" />
                             </button>
                           </div>
-                          <span className="text-xs font-extrabold font-mono text-gray-950">
+                          <span className="text-xs font-extrabold font-mono text-[#786762]">
                             ₹{item.price * item.quantity}
                           </span>
                         </div>
@@ -865,7 +893,7 @@ export default function KwikCheckoutPage() {
                 ) : (
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold cursor-pointer"
                   >
                     Apply
                   </button>
@@ -887,11 +915,41 @@ export default function KwikCheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setShowCouponsModal(true)}
-                  className="font-bold text-gray-900 hover:text-[#C9305C] cursor-pointer"
+                  className="font-bold text-gray-900 hover:text-[#FC6295] cursor-pointer"
                 >
                   View All
                 </button>
               </div>
+            </div>
+
+            {/* 2B. MINISFIND CLUB POINTS (REDEEM & EARN +20 POINTS) */}
+            <div className="bg-[#FFF5F8] rounded-2xl border border-[#FC6295]/40 p-3.5 space-y-2">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#786762] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#FC6295]" />
+                  <span>MinisFind Club Points</span>
+                </span>
+                <span className="text-[10.5px] font-bold bg-[#FC6295] text-white px-2 py-0.5">
+                  EARN +20 PTS (45d Valid)
+                </span>
+              </div>
+              {clubPointsBalance > 0 ? (
+                <label className="flex items-center justify-between pt-1 cursor-pointer select-none">
+                  <span className="text-xs text-[#786762]">
+                    Redeem <strong>{clubPointsBalance} Club Points</strong> (Save ₹{clubPointsBalance})
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={useClubPoints}
+                    onChange={(e) => setUseClubPoints(e.target.checked)}
+                    className="w-4 h-4 accent-[#FC6295] rounded"
+                  />
+                </label>
+              ) : (
+                <p className="text-[11px] text-[#8B7B75]">
+                  Complete this order to earn <strong>+20 Club Points</strong> (valid 45 days for future orders &amp; Luxe access).
+                </p>
+              )}
             </div>
 
             {/* 3. GOKWIK STEP 1: MOBILE OTP LOGIN CARD (If not logged in yet) */}
@@ -931,7 +989,7 @@ export default function KwikCheckoutPage() {
                             value={phoneInput}
                             onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
                             placeholder="Enter Mobile Number"
-                            className="flex-1 pl-3 text-sm font-mono outline-none bg-transparent text-gray-950"
+                            className="flex-1 pl-3 text-sm font-mono outline-none bg-transparent text-[#786762]"
                           />
                         </div>
 
@@ -950,7 +1008,7 @@ export default function KwikCheckoutPage() {
                           disabled={otpLoading || phoneInput.length < 10}
                           className={`w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer ${
                             phoneInput.length === 10
-                              ? 'bg-gray-950 hover:bg-black text-white shadow-md'
+                              ? 'bg-[#FC6295] hover:bg-[#e14b7d] text-white shadow-md'
                               : 'bg-gray-300 text-white cursor-not-allowed'
                           }`}
                         >
@@ -966,7 +1024,7 @@ export default function KwikCheckoutPage() {
                           value={otpInput}
                           onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
                           placeholder="Enter 4-digit SMS OTP"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-mono tracking-[0.4em] text-center outline-none focus:border-gray-950"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-mono tracking-[0.4em] text-center outline-none focus:border-[#FC6295]"
                         />
                         <div className="flex gap-2">
                           <button
@@ -983,7 +1041,7 @@ export default function KwikCheckoutPage() {
                           <button
                             type="submit"
                             disabled={otpLoading || otpInput.length < 4}
-                            className="flex-1 py-3 rounded-xl bg-[#C9305C] hover:bg-[#b0224d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                            className="flex-1 py-3 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
                           >
                             {otpLoading ? 'Verifying...' : 'Verify OTP & Continue'}
                           </button>
@@ -1037,7 +1095,7 @@ export default function KwikCheckoutPage() {
                         <div className="flex items-start gap-2.5 min-w-0">
                           <MapPin className="w-4 h-4 text-gray-700 mt-0.5 flex-shrink-0" />
                           <div className="min-w-0 space-y-0.5">
-                            <h3 className="text-sm font-extrabold text-gray-950">
+                            <h3 className="text-sm font-extrabold text-[#786762]">
                               Deliver To {fullName}
                             </h3>
                             <p className="text-xs text-gray-600 leading-snug break-words">
@@ -1089,7 +1147,7 @@ export default function KwikCheckoutPage() {
                           placeholder="Full Name *"
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-gray-950"
+                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#FC6295]"
                         />
                         <input
                           type="tel"
@@ -1098,7 +1156,7 @@ export default function KwikCheckoutPage() {
                           placeholder="10-digit Mobile *"
                           value={phoneInput}
                           onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-gray-950"
+                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-[#FC6295]"
                         />
                       </div>
 
@@ -1107,7 +1165,7 @@ export default function KwikCheckoutPage() {
                         placeholder="Email address (for invoice)"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-gray-950"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#FC6295]"
                       />
 
                       <input
@@ -1116,7 +1174,7 @@ export default function KwikCheckoutPage() {
                         placeholder="House No., Building, Street, Area *"
                         value={addressLine}
                         onChange={(e) => setAddressLine(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-gray-950"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#FC6295]"
                       />
 
                       <div className="grid grid-cols-3 gap-2">
@@ -1125,14 +1183,14 @@ export default function KwikCheckoutPage() {
                           placeholder="City *"
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-gray-950"
+                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#FC6295]"
                         />
                         <input
                           type="text"
                           placeholder="State"
                           value={stateName}
                           onChange={(e) => setStateName(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-gray-950"
+                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#FC6295]"
                         />
                         <input
                           type="text"
@@ -1142,13 +1200,13 @@ export default function KwikCheckoutPage() {
                           placeholder="Pincode *"
                           value={pincode}
                           onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-gray-950"
+                          className="px-3 py-2 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-[#FC6295]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full py-2.5 rounded-xl bg-gray-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                        className="w-full py-2.5 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
                       >
                         Save &amp; Deliver Here
                       </button>
@@ -1193,7 +1251,7 @@ export default function KwikCheckoutPage() {
                         });
                         setPaying(false);
                       }}
-                      className="w-full py-3 rounded-xl bg-[#C9305C] hover:bg-[#b0224d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                      className="w-full py-3 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
                     >
                       {paying ? 'Confirming Order...' : `Complete Test Payment • ₹${sandboxOrder.finalTotal}`}
                     </button>
@@ -1207,8 +1265,8 @@ export default function KwikCheckoutPage() {
 
                 {/* DIRECT UPI QR PAYMENT CARD (yamini narasimhan • priyayamini14@okicici) */}
                 {showQrModal && (
-                  <div className="bg-white rounded-2xl border-2 border-[#C9305C] shadow-md overflow-hidden">
-                    <div className="bg-gradient-to-r from-[#12040B] to-[#C9305C] text-white px-4 py-2.5 flex items-center justify-between">
+                  <div className="bg-white rounded-2xl border-2 border-[#FC6295] shadow-md overflow-hidden">
+                    <div className="bg-gradient-to-r from-[#786762] to-[#FC6295] text-white px-4 py-2.5 flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold">
                         <QrCode className="w-4 h-4" />
                         <span>Scan &amp; Pay Directly via UPI</span>
@@ -1250,17 +1308,32 @@ export default function KwikCheckoutPage() {
                         </button>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => openUpiAppWithPriority(null)}
-                        className="w-full py-2.5 rounded-xl border border-[#C9305C] bg-rose-50 hover:bg-rose-100 text-[#C9305C] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
-                      >
-                        <Smartphone className="w-4 h-4" />
-                        <span>Open Installed UPI App (GPay / PhonePe / CRED)</span>
-                      </button>
+                      <div className="w-full grid grid-cols-2 gap-2">
+                        <a
+                          href="/images/upi-qr-yamini.jpg"
+                          download="MinisFind-UPI-QR.jpg"
+                          className="py-2.5 px-3 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-900 text-[11px] font-bold flex items-center justify-center gap-1.5 transition"
+                        >
+                          <QrCode className="w-3.5 h-3.5 text-[#FC6295]" />
+                          <span>Save QR Image</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => openUpiAppWithPriority(null)}
+                          className="py-2.5 px-3 rounded-xl border border-[#FC6295] bg-rose-50 hover:bg-rose-100 text-[#FC6295] text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                        >
+                          <Smartphone className="w-3.5 h-3.5" />
+                          <span>Copy &amp; Open GPay</span>
+                        </button>
+                      </div>
+
+                      <p className="text-[10.5px] text-gray-500 leading-snug">
+                        Pay ₹{finalTotal} by scanning/uploading the QR in GPay, PhonePe or CRED, or pasting{' '}
+                        <strong className="font-mono text-gray-800">priyayamini14@okicici</strong>.
+                      </p>
 
                       {upiLaunchStatus && (
-                        <p className="text-[11px] font-semibold text-gray-600 text-center">
+                        <p className="text-[11px] font-semibold text-emerald-700 text-center">
                           {upiLaunchStatus}
                         </p>
                       )}
@@ -1274,7 +1347,7 @@ export default function KwikCheckoutPage() {
                           value={utrNumber}
                           onChange={(e) => setUtrNumber(e.target.value)}
                           placeholder="12-digit UPI UTR / Transaction ID (optional)"
-                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-[#C9305C]"
+                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs font-mono outline-none focus:border-[#FC6295]"
                         />
                         <button
                           type="button"
@@ -1302,10 +1375,10 @@ export default function KwikCheckoutPage() {
                   <div className="p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 font-bold text-sm text-gray-900">
-                        <Smartphone className="w-4 h-4 text-[#C9305C]" />
+                        <Smartphone className="w-4 h-4 text-[#FC6295]" />
                         <span>UPI</span>
                       </div>
-                      <span className="text-sm font-extrabold font-mono text-gray-950">₹{finalTotal}</span>
+                      <span className="text-sm font-extrabold font-mono text-[#786762]">₹{finalTotal}</span>
                     </div>
 
                     <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 pt-0.5">
@@ -1413,13 +1486,13 @@ export default function KwikCheckoutPage() {
                         placeholder="Pay via UPI ID (e.g. name@okaxis)"
                         value={upiId}
                         onChange={(e) => setUpiId(e.target.value)}
-                        className="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-gray-950"
+                        className="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-[#FC6295]"
                       />
                       <button
                         type="button"
                         disabled={paying}
                         onClick={() => startRazorpayCheckout('UPI ID')}
-                        className="px-4 py-2 rounded-xl bg-[#C9305C] hover:bg-[#b0224d] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                        className="px-4 py-2 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                       >
                         Pay ₹{finalTotal}
                       </button>
@@ -1449,7 +1522,7 @@ export default function KwikCheckoutPage() {
                             <span className="text-[10px] text-gray-500">{opt.sub}</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1.5 font-mono text-xs font-extrabold text-gray-950">
+                        <div className="flex items-center gap-1.5 font-mono text-xs font-extrabold text-[#786762]">
                           <span>₹{finalTotal}</span>
                           <ChevronRight className="w-4 h-4 text-gray-400" />
                         </div>
@@ -1460,7 +1533,7 @@ export default function KwikCheckoutPage() {
                       type="button"
                       disabled={paying}
                       onClick={() => startRazorpayCheckout('Razorpay Prepaid')}
-                      className="w-full py-4 rounded-2xl bg-[#C9305C] hover:bg-[#b0224d] text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#C9305C]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="w-full py-4 rounded-2xl bg-[#FC6295] hover:bg-[#e14b7d] text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#FC6295]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       <Sparkles className="w-4 h-4" />
                       <span>{paying ? 'Opening Razorpay...' : `Pay ₹${finalTotal} Securely via Razorpay`}</span>
@@ -1524,7 +1597,7 @@ export default function KwikCheckoutPage() {
                   className="p-3.5 rounded-2xl border border-gray-200 bg-gray-50 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <span className="text-xs font-extrabold font-mono text-[#C9305C]">{c.code}</span>
+                    <span className="text-xs font-extrabold font-mono text-[#FC6295]">{c.code}</span>
                     <div className="text-xs font-bold text-gray-900">{c.title}</div>
                     <p className="text-[11px] text-gray-500">{c.desc}</p>
                   </div>
@@ -1534,7 +1607,7 @@ export default function KwikCheckoutPage() {
                       applyCouponByCode(c.code);
                       setShowCouponsModal(false);
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-gray-950 text-white text-xs font-bold cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#FC6295] hover:bg-[#e14b7d] text-white text-xs font-bold cursor-pointer"
                   >
                     Apply
                   </button>

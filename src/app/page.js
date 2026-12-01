@@ -1,6 +1,6 @@
 import React from 'react';
-import ReelFeed from '@/components/ReelFeed';
+import KoskiiHome from '@/components/KoskiiHome';
 
 export default function HomePage() {
-  return <ReelFeed />;
+  return <KoskiiHome />;
 }

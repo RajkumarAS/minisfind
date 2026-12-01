@@ -79,6 +79,7 @@ export async function POST(request) {
       totalAmount: pending.totalAmount,
       discountAmount: pending.discountAmount,
       couponCode: pending.couponCode,
+      clubPointsUsed: pending.clubPointsUsed || 0,
       paymentMethod,
       paymentStatus: 'Paid',
       razorpayOrderId: razorpay_order_id,

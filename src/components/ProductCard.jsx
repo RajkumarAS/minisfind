@@ -1,201 +1,203 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Star, ShoppingBag, Check } from 'lucide-react';
+import { Heart, ShoppingBag, Star, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 
+function isVideoUrl(url) {
+  if (!url) return false;
+  return /\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(url) || url.includes('/video/upload/');
+}
+
 export default function ProductCard({ product }) {
-  const { addToCart } = useCart();
-  const [selectedSize, setSelectedSize] = useState(product.sizes ? product.sizes[0] : 'M');
-  const [showQuickSizes, setShowQuickSizes] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+  const { addToCart, showToast } = useCart();
+  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [showSizePicker, setShowSizePicker] = useState(false);
 
-  const isSoldOut =
-    Boolean(product.isSoldOut) ||
-    (typeof product.stockQuantity === 'number' && product.stockQuantity <= 0);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('minisfind_wishlist') || '[]');
+      if (saved.includes(product.id)) setIsWishlisted(true);
+    } catch {}
+  }, [product.id]);
 
-  const handleQuickAdd = (size) => {
-    if (isSoldOut) return;
-    addToCart(product, size, product.colors ? product.colors[0]?.name : null);
-    setShowQuickSizes(false);
+  const toggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      const saved = JSON.parse(localStorage.getItem('minisfind_wishlist') || '[]');
+      let updated;
+      if (isWishlisted) {
+        updated = saved.filter((id) => id !== product.id);
+        showToast?.('Removed from Wishlist', 'info');
+      } else {
+        updated = [...saved, product.id];
+        showToast?.('Saved to Wishlist', 'success');
+      }
+      localStorage.setItem('minisfind_wishlist', JSON.stringify(updated));
+      setIsWishlisted(!isWishlisted);
+    } catch {}
   };
 
-  return (
-    <div
-      className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all duration-300"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => {
-        setIsHovered(false);
-        setShowQuickSizes(false);
-      }}
-    >
-      {/* Product Image Container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-100">
-        <Link href={`/products/${product.slug}`} className="block w-full h-full">
-          {/* Main Image */}
-          <img
-            src={product.mainImage}
-            alt={product.name}
-            className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
-              product.hoverImage && isHovered ? 'opacity-0' : 'opacity-100'
-            }`}
-            loading="lazy"
-          />
+  const handleQuickBagClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isSoldOut) return;
+    const validSizes = Array.isArray(product.sizes) ? product.sizes.filter(Boolean) : [];
+    if (validSizes.length > 1 || (validSizes.length === 1 && validSizes[0] !== 'Free Size')) {
+      setShowSizePicker((prev) => !prev);
+    } else {
+      addToCart(product, validSizes[0] || 'Free Size', product.colors?.[0]?.name || null);
+    }
+  };
 
-          {/* Secondary Hover Image */}
-          {product.hoverImage && (
-            <img
-              src={product.hoverImage}
-              alt={`${product.name} alternate view`}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
-                isHovered ? 'opacity-100' : 'opacity-0'
-              }`}
-              loading="lazy"
-            />
-          )}
+  const handlePickSize = (e, size) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product, size, product.colors?.[0]?.name || null);
+    setShowSizePicker(false);
+  };
+
+  const isSoldOut = Boolean(product.outOfStock);
+  const discount =
+    product.discount ||
+    (product.originalPrice && product.originalPrice > product.price
+      ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+      : 0);
+
+  const imageList = Array.isArray(product.images) ? product.images : [];
+  const primaryImage =
+    imageList.find((img) => !isVideoUrl(img)) ||
+    imageList[0] ||
+    '/images/landing-banner-silk-sarees.jpg';
+
+  const badgeLabel = product.badge || (product.featured ? 'BESTSELLER' : null);
+  const ratingValue = product.rating ? Number(product.rating).toFixed(1) : '4.7';
+
+  return (
+    <div className="group flex flex-col bg-white rounded-none overflow-hidden transition-all duration-300">
+      {/* Sharp Square Image Frame (Zero Radius) */}
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#F5F0EB]">
+        <Link href={`/products/${product.slug}`} className="block w-full h-full">
+          <img
+            src={primaryImage}
+            alt={product.name}
+            loading="lazy"
+            className={`w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 ${
+              isSoldOut ? 'opacity-65 grayscale-[30%]' : ''
+            }`}
+          />
         </Link>
 
-        {/* Badges Overlay */}
-        <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5 z-10 pointer-events-none">
-          {isSoldOut ? (
-            <span className="bg-neutral-900 text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm w-fit inline-block whitespace-nowrap self-start">
-              SOLD OUT
-            </span>
-          ) : (
-            <>
-              {product.discountPercent && (
-                <span className="bg-brand-accent text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm w-fit inline-block whitespace-nowrap self-start">
-                  {product.discountPercent}% OFF
-                </span>
-              )}
-              {product.badge && (
-                <span className="bg-black/85 backdrop-blur-md text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm w-fit inline-block whitespace-nowrap self-start">
-                  {product.badge}
-                </span>
-              )}
-            </>
-          )}
+        {/* Top-Right Outline Wishlist Heart */}
+        <button
+          onClick={toggleWishlist}
+          aria-label="Toggle wishlist"
+          className="absolute top-2 right-2 z-10 p-1 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)] hover:scale-110 transition"
+        >
+          <Heart
+            className={`w-[19px] h-[19px] stroke-[1.85] transition ${
+              isWishlisted ? 'fill-[#FC6295] text-[#FC6295]' : 'text-white fill-black/15'
+            }`}
+          />
+        </button>
+
+        {/* Bottom-Left Flat Ochre Ribbon */}
+        {isSoldOut ? (
+          <div className="absolute bottom-2 left-0 z-10 bg-gray-900 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-none">
+            SOLD OUT
+          </div>
+        ) : badgeLabel ? (
+          <div className="absolute bottom-2 left-0 z-10 bg-[#DFBC71] text-[#141414] text-[9px] sm:text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-none">
+            {badgeLabel}
+          </div>
+        ) : null}
+
+        {/* Bottom-Right White Rating Tag */}
+        <div className="absolute bottom-2 right-1.5 z-10 bg-white/95 px-1.5 py-0.5 rounded-none flex items-center gap-0.5 shadow-sm">
+          <span className="text-[10px] font-semibold text-gray-900 leading-none">{ratingValue}</span>
+          <Star className="w-2.5 h-2.5 fill-emerald-600 stroke-emerald-600" />
         </div>
 
-        {/* Quick Sizes Overlay on Desktop */}
-        {!isSoldOut && showQuickSizes && (
-          <div className="absolute inset-x-2 bottom-2 p-3 bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-gray-100 z-20 animate-fade-in">
-            <p className="text-[11px] font-bold text-gray-500 mb-2 uppercase tracking-wider text-center">
-              Select Size
-            </p>
-            <div className="flex flex-wrap justify-center gap-1.5">
-              {product.sizes?.map((size) => (
+        {/* Quick Size Popover Drawer */}
+        {showSizePicker && !isSoldOut && (
+          <div
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            className="absolute inset-x-1.5 bottom-1.5 z-20 bg-white/95 backdrop-blur-md rounded-none p-2 shadow-xl border border-[#FC6295]"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#FC6295]">
+                Select Size
+              </span>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowSizePicker(false);
+                }}
+                className="text-gray-400 hover:text-gray-800"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {(product.sizes || ['S', 'M', 'L', 'XL']).map((sz) => (
                 <button
-                  key={size}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    handleQuickAdd(size);
-                  }}
-                  className="w-8 h-8 rounded-lg border border-gray-200 bg-white text-xs font-bold text-gray-800 hover:bg-brand-dark hover:text-white hover:border-brand-dark transition flex items-center justify-center font-mono"
+                  key={sz}
+                  onClick={(e) => handlePickSize(e, sz)}
+                  className="px-2 py-0.5 text-[10.5px] font-bold rounded-none border border-[#FC6295]/40 bg-white text-[#786762] hover:bg-[#FC6295] hover:text-white hover:border-[#FC6295] transition"
                 >
-                  {size}
+                  {sz}
                 </button>
               ))}
             </div>
           </div>
         )}
-
-        {/* Quick Add Button Bar (Visible on card hover) */}
-        {!isSoldOut && !showQuickSizes && (
-          <div className="absolute inset-x-3 bottom-3 hidden lg:block opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                setShowQuickSizes(true);
-              }}
-              className="w-full py-2.5 px-3 rounded-xl bg-white/95 hover:bg-black hover:text-white backdrop-blur-md text-gray-900 text-xs font-bold uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 border border-gray-100"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Quick Add</span>
-            </button>
-          </div>
-        )}
       </div>
 
-      {/* Card Body Details */}
-      <div className="p-2.5 sm:p-4 flex flex-col justify-between flex-1">
-        <div>
-          {/* Category & Rating */}
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-gray-400 mb-1">
-            <span className="uppercase font-semibold tracking-wider">{product.category}</span>
-            {product.rating && (
-              <span className="flex items-center gap-1 text-amber-500 font-bold">
-                <Star className="w-3 h-3 fill-amber-400 stroke-amber-400" />
-                <span className="text-gray-700">{product.rating}</span>
-              </span>
-            )}
-          </div>
-
-          {/* Title */}
+      {/* Product Info Row */}
+      <div className="pt-2 pb-1 px-1.5 sm:px-0.5 flex flex-col gap-1">
+        <div className="flex items-start justify-between gap-1.5">
           <Link
             href={`/products/${product.slug}`}
-            className="text-xs sm:text-sm font-semibold text-gray-900 hover:text-brand-accent line-clamp-1 transition"
+            className="text-[12.5px] sm:text-[13px] font-medium text-[#786762] hover:text-[#FC6295] line-clamp-2 leading-[1.3] transition flex-1 min-h-[32px]"
           >
             {product.name}
           </Link>
 
-          {/* Color Swatches */}
-          {product.colors && product.colors.length > 0 && (
-            <div className="flex items-center gap-1.5 mt-2">
-              {product.colors.slice(0, 4).map((c, i) => (
-                <span
-                  key={i}
-                  title={c.name}
-                  className="w-3 h-3 rounded-full border border-gray-300 ring-1 ring-white"
-                  style={{ backgroundColor: c.hex }}
-                />
-              ))}
-              {product.colors.length > 4 && (
-                <span className="text-[10px] text-gray-400 font-medium">
-                  +{product.colors.length - 4}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Price & Buy Now CTA */}
-        <div className="pt-2.5 sm:pt-3 border-t border-gray-100 flex items-center justify-between gap-1.5 mt-2">
-          <div className="flex items-baseline gap-1 sm:gap-1.5 min-w-0">
-            <span className="text-xs sm:text-base font-extrabold text-gray-950 font-mono leading-none">
-              ₹{product.price}
-            </span>
-            {product.originalPrice && (
-              <span className="text-[10px] sm:text-xs text-gray-400 line-through font-mono leading-none">
-                ₹{product.originalPrice}
-              </span>
-            )}
-          </div>
-
           <button
-            onClick={() => {
-              if (isSoldOut) return;
-              addToCart(product, selectedSize, product.colors ? product.colors[0]?.name : null);
-            }}
+            onClick={handleQuickBagClick}
             disabled={isSoldOut}
-            className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition whitespace-nowrap flex-shrink-0 shadow-sm ${
+            aria-label="Quick add to bag"
+            title={isSoldOut ? 'Out of Stock' : 'Quick Add to Bag'}
+            className={`w-8 h-8 rounded-none flex items-center justify-center flex-shrink-0 transition ${
               isSoldOut
-                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-brand-dark text-white hover:bg-brand-accent'
+                ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                : 'bg-[#FC6295] hover:bg-[#e14b7d] text-white active:scale-95'
             }`}
           >
-            {isSoldOut ? (
-              <span>Sold Out</span>
-            ) : (
-              <>
-                <ShoppingBag className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                <span className="sm:hidden">Buy</span>
-                <span className="hidden sm:inline">Buy Now</span>
-              </>
-            )}
+            <ShoppingBag className="w-4 h-4 stroke-[1.9]" />
           </button>
+        </div>
+
+        {/* Price + Discount Row */}
+        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 mt-0.5">
+          {product.originalPrice && product.originalPrice > product.price && (
+            <span className="text-[11px] sm:text-[11.5px] text-[#9A8D89] line-through">
+              ₹{Number(product.originalPrice).toLocaleString('en-IN')}
+            </span>
+          )}
+          <span className="text-[13px] sm:text-[14px] font-semibold text-[#786762]">
+            ₹{Number(product.price).toLocaleString('en-IN')}
+          </span>
+          {discount > 0 && (
+            <span className="text-[10.5px] sm:text-[11px] font-semibold text-[#FC6295]">
+              {discount}% OFF
+            </span>
+          )}
         </div>
       </div>
     </div>

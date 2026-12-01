@@ -9,11 +9,9 @@
     "freeShippingThreshold": 499
   },
   "announcements": [
-    "🌸 Flat ₹200 OFF on Your First Order — Use Code: LIBAS200",
-    "✨ Pure Mulmul Cotton & Chanderi Silk Festive Drops Now Live",
-    "🚚 100% Free Shipping on Prepaid Orders Above ₹499",
-    "💫 Deep Functional Pockets in Every Kurta & Palazzo",
-    "⚡ 7-Day Hassle-Free Doorstep Size Exchanges Across India"
+    "Save More ! Use: FLASH5 for extra 5% discount on ₹1990+",
+    "✨ EXTRA 5% OFF ON PREPAID ORDERS ABOVE ₹1990 • CODE: FLASH5",
+    "🚚 Free Pan-India Shipping & Easy 7-Day Returns"
   ],
   "navigation": [
     {
@@ -223,60 +221,41 @@
   "heroSlides": [
     {
       "id": 1,
-      "tag": "FESTIVE COLLECTION '26",
-      "headline": "Graceful Indian Silhouettes / Crafted For The Modern Woman",
-      "subtext": "Exquisite Anarkalis, Chanderi suit sets, and breathable mulmul cotton kurtis with deep pockets. Starting at ₹549.",
-      "ctaText": "Shop Suit Sets",
-      "ctaLink": "/collections/churidars",
-      "secondaryCtaText": "Explore Kurtis",
-      "secondaryCtaLink": "/collections/kurtis",
-      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1600&auto=format&fit=crop",
-      "mobileImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
-      "badgeText": "100% Pure Mulmul Cotton",
-      "showTag": true,
-      "showHeadline": true,
-      "showSubtext": true,
-      "showCta": true,
-      "showSecondaryCta": true,
-      "showBadge": true
+      "tag": "FESTIVE EDITION",
+      "headline": "The Royal Silk & Festive Edit",
+      "subtext": "Handcrafted Banarasi weaves, stonework chiffons & occasion-ready ensembles",
+      "ctaText": "SHOP NOW",
+      "ctaLink": "/collections/sarees",
+      "secondaryCtaText": "View All",
+      "secondaryCtaLink": "/collections/all",
+      "image": "/images/landing-banner-silk-sarees.jpg",
+      "mobileImage": "/images/landing-banner-silk-sarees.jpg",
+      "badgeText": "Pure Handcrafted Weaves",
+      "showTag": false,
+      "showHeadline": false,
+      "showSubtext": false,
+      "showCta": false,
+      "showSecondaryCta": false,
+      "showBadge": false
     },
     {
       "id": 2,
-      "tag": "DRESSES & FUSION WEAR",
-      "headline": "Breezy Ethnic Dresses / Tiered Maxis & Block Prints",
-      "subtext": "Designed for festive brunches and effortless celebrations. Lightweight, twirl-worthy, and wrinkle-resistant.",
-      "ctaText": "Shop Dresses",
-      "ctaLink": "/collections/dresses",
-      "secondaryCtaText": "View Best Sellers",
-      "secondaryCtaLink": "/collections/best-sellers",
-      "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1600&auto=format&fit=crop",
-      "mobileImage": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
-      "badgeText": "Functional Pockets in Every Piece",
-      "showTag": true,
-      "showHeadline": true,
-      "showSubtext": true,
-      "showCta": true,
-      "showSecondaryCta": true,
-      "showBadge": true
-    },
-    {
-      "id": 3,
-      "tag": "HANDCRAFTED SAREES",
-      "headline": "Organza, Georgette & Silks / Timeless 6-Yard Elegance",
-      "subtext": "Delicate floral motifs, zari borders, and contemporary ready-to-drape fabrics for modern celebrations.",
-      "ctaText": "Explore Sarees",
-      "ctaLink": "/collections/sarees",
-      "secondaryCtaText": "Shop Bottoms",
-      "secondaryCtaLink": "/collections/leggings",
-      "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1600&auto=format&fit=crop",
-      "mobileImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
-      "badgeText": "Extra 10% Off Prepaid Orders",
-      "showTag": true,
-      "showHeadline": true,
-      "showSubtext": true,
-      "showCta": true,
-      "showSecondaryCta": true,
-      "showBadge": true
+      "tag": "WEDDING SPECIAL",
+      "headline": "Bridal & Bridesmaid Trousseau",
+      "subtext": "Timeless silhouettes curated for Sangeet, Mehendi, Haldi & Reception",
+      "ctaText": "SHOP NOW",
+      "ctaLink": "/collections/lehengas",
+      "secondaryCtaText": "View All",
+      "secondaryCtaLink": "/collections/all",
+      "image": "/images/hero-scallop-section.jpg",
+      "mobileImage": "/images/hero-scallop-section.jpg",
+      "badgeText": "Wedding Special",
+      "showTag": false,
+      "showHeadline": false,
+      "showSubtext": false,
+      "showCta": false,
+      "showSecondaryCta": false,
+      "showBadge": false
     }
   ],
   "features": [
@@ -708,5 +687,74 @@
         }
       ]
     }
+  },
+  "koskiiHome": {
+    "promoBanner": "Save More ! Use: FLASH5 for extra 5% discount on ₹1990+",
+    "saleTitle": "Festive Special",
+    "categories": [
+      {
+        "title": "SAREES",
+        "image": "/images/cat-sarees.png",
+        "href": "/collections/sarees"
+      },
+      {
+        "title": "KURTA SETS",
+        "image": "/images/cat-kurta-sets.png",
+        "href": "/collections/kurtis"
+      },
+      {
+        "title": "DRESS MATERIALS",
+        "image": "/images/cat-dress-materials.png",
+        "href": "/collections/festive"
+      },
+      {
+        "title": "LEHENGAS",
+        "image": "/images/cat-lehengas.png",
+        "href": "/collections/lehengas"
+      },
+      {
+        "title": "SHIMMER SHAPERS",
+        "image": "/images/cat-shapers.png",
+        "href": "/collections/sarees"
+      }
+    ],
+    "weddingCards": [
+      {
+        "id": "bride",
+        "title": "The Bride",
+        "subtitle": "Made For Big Day",
+        "image": "/images/wedding-bride.jpg",
+        "href": "/collections/lehengas"
+      },
+      {
+        "id": "bridesmaid",
+        "title": "The Bridesmaid",
+        "subtitle": "For The Bride's Crew",
+        "image": "/images/wedding-bridesmaid.jpg",
+        "href": "/collections/sarees"
+      },
+      {
+        "id": "family",
+        "title": "The Family",
+        "subtitle": "For Every Family Celebration",
+        "image": "/images/wedding-family.jpg",
+        "href": "/collections/festive"
+      },
+      {
+        "id": "guest",
+        "title": "Wedding Guest Edit",
+        "subtitle": "Looks For Every Function",
+        "image": "/images/wedding-guest.jpg",
+        "href": "/collections/kurtis"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
   }
 }

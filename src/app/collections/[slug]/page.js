@@ -30,13 +30,21 @@ export default function CollectionPage() {
   const [sortBy, setSortBy] = useState('featured');
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const sizeParam = new URLSearchParams(window.location.search).get('size');
+      if (sizeParam) {
+        const normalized = sizeParam.toUpperCase();
+        const mapped = normalized === 'XXL' ? '2XL' : normalized === 'XXXL' ? '3XL' : normalized;
+        setSelectedSizes([normalized, mapped].filter((v, i, a) => a.indexOf(v) === i));
+      }
+    }
     fetch('/api/products', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setProductsData(data);
       })
       .catch(() => {});
-  }, []);
+  }, [slug]);
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [selectedColors, setSelectedColors] = useState([]);
   const [priceRange, setPriceRange] = useState('all');
@@ -143,22 +151,22 @@ export default function CollectionPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 py-4 sm:py-10">
         {/* Title Banner */}
-        <div className="mb-8">
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-950 uppercase">
+        <div className="mb-4 px-3 sm:px-0">
+          <h1 className="text-xl sm:text-3xl font-semibold tracking-tight text-[#786762] uppercase">
             {title}
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500 mt-2">
-            Showing {filteredProducts.length} premium essentials designed with zero compromise.
+          <p className="text-xs sm:text-sm text-[#8B7B75] mt-1">
+            Showing {filteredProducts.length} curated designs.
           </p>
         </div>
 
         {/* Top Control Bar: Filter Toggle & Sort Selector */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 px-3 sm:px-0 border-b border-gray-100">
           <button
             onClick={() => setIsMobileFiltersOpen(true)}
-            className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-900"
+            className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-none bg-[#FC6295] text-white text-xs font-bold uppercase tracking-wider"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Filters ({selectedSizes.length + selectedColors.length + (priceRange !== 'all' ? 1 : 0)})</span>
@@ -325,7 +333,7 @@ export default function CollectionPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 animate-fade-in">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-[4px] gap-y-4 sm:gap-3 sm:gap-y-6 animate-fade-in">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

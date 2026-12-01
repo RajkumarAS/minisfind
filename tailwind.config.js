@@ -14,9 +14,9 @@ module.exports = {
           muted: '#6b7280',
           light: '#f9fafb',
           border: '#e5e7eb',
-          accent: '#d62260',
-          'accent-hover': '#bf1851',
-          'accent-light': '#fdf2f7',
+          accent: '#FC6295',
+          'accent-hover': '#e14b7d',
+          'accent-light': '#fff5f8',
         },
       },
       fontFamily: {

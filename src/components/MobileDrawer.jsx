@@ -159,7 +159,9 @@ export default function MobileDrawer({ isOpen, onClose, onOpenSearch }) {
             <button
               onClick={() => {
                 onClose();
-                alert('Account feature: Log in or create an account to view previous orders.');
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new Event('minisfind-open-auth'));
+                }
               }}
               className="flex items-center gap-3 py-2 text-xs font-medium text-gray-600 hover:text-gray-900 w-full text-left"
             >

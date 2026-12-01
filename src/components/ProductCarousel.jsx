@@ -53,67 +53,63 @@ export default function ProductCarousel({ title, subtitle, viewAllLink, products
 
   return (
     <section
+      id="you-may-also-like"
       ref={sectionRef}
-      className={`py-8 sm:py-12 transition-all duration-700 ease-out ${
+      className={`py-6 sm:py-10 transition-all duration-700 ease-out ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-950 uppercase">
+      <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8">
+        {/* Centered Editorial Section Header */}
+        <div className="relative flex items-center justify-center mb-4 sm:mb-6 px-3 sm:px-0">
+          <div className="text-center">
+            <h2 className="text-sm sm:text-lg font-bold tracking-[0.14em] text-[#786762] uppercase">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">{subtitle}</p>
+              <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>
             )}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-4">
+          <div className="hidden sm:flex items-center gap-1.5 absolute right-0 top-1/2 -translate-y-1/2">
             {viewAllLink && (
               <Link
                 href={viewAllLink}
-                className="text-xs sm:text-sm font-bold text-gray-900 hover:text-brand-accent uppercase tracking-wider inline-flex items-center gap-1 group transition"
+                className="text-xs font-bold text-[#FC6295] hover:opacity-80 uppercase tracking-wider inline-flex items-center gap-1 mr-2 transition"
               >
                 <span>View All</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
-
-            {/* Desktop Navigation Arrows */}
-            <div className="hidden sm:flex items-center gap-1.5">
-              <button
-                onClick={() => scroll('left')}
-                disabled={!canScrollLeft}
-                className="p-2 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
-                aria-label="Scroll left"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => scroll('right')}
-                disabled={!canScrollRight}
-                className="p-2 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
-                aria-label="Scroll right"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              onClick={() => scroll('left')}
+              disabled={!canScrollLeft}
+              className="p-2 border border-gray-200 text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => scroll('right')}
+              disabled={!canScrollRight}
+              className="p-2 border border-gray-200 text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
+              aria-label="Scroll right"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
-        {/* Carousel Scroll Container (4 cards desktop, 2 mobile) */}
+        {/* Tight Koskii Scroll Container (Zero Edge Margin, 4px seam, Zero Radius) */}
         <div
           ref={scrollRef}
           onScroll={checkScroll}
-          className="flex gap-3 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          className="flex gap-[4px] sm:gap-2.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 pt-1 no-scrollbar"
         >
           {products.map((product) => (
             <div
               key={product.id}
-              className="w-[calc(50%-6px)] sm:w-[calc(33.33%-14px)] lg:w-[calc(25%-15px)] flex-shrink-0 snap-start"
+              className="w-[44%] sm:w-[calc(33.33%-8px)] lg:w-[calc(20%-8px)] flex-shrink-0 snap-start"
             >
               <ProductCard product={product} />
             </div>

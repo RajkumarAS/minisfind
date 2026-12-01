@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server';
 import { savePendingPaymentRecord } from '@/lib/db';
-import { calculateCouponDiscount, validateCartInventory } from '@/lib/storeData';
+import {
+  calculateClubPointsDiscount,
+  calculateCouponDiscount,
+  validateCartInventory,
+} from '@/lib/storeData';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,7 +55,13 @@ export async function POST(request) {
     }
 
     const { discount, appliedCoupon } = calculateCouponDiscount(couponCode, inv.subtotal);
-    const finalTotal = Math.max(1, inv.subtotal - discount);
+    const afterCoupon = Math.max(1, inv.subtotal - discount);
+    const { pointsUsed, pointsDiscount } = await calculateClubPointsDiscount(
+      cleanPhone,
+      afterCoupon,
+      Boolean(body.useClubPoints)
+    );
+    const finalTotal = Math.max(1, afterCoupon - pointsDiscount);
     const amountPaise = Math.round(finalTotal * 100);
 
     const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
@@ -60,8 +70,9 @@ export async function POST(request) {
     const snapshot = {
       items: inv.verifiedItems,
       subtotal: inv.subtotal,
-      discountAmount: discount,
+      discountAmount: discount + pointsDiscount,
       couponCode: appliedCoupon,
+      clubPointsUsed: pointsUsed,
       totalAmount: finalTotal,
       amountPaise,
       customerName: cleanName,

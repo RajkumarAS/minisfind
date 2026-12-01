@@ -157,6 +157,47 @@ export async function triggerOrderNotification(event, order) {
   await saveSettingDoc('webhook_config', 'webhook-config.json', config);
 }
 
+export const CLUB_POINTS_PER_ORDER = 20;
+export const CLUB_POINTS_VALIDITY_MS = 45 * 24 * 60 * 60 * 1000;
+
+export function computeActiveClubPoints(customer, nowMs = Date.now()) {
+  if (!customer) {
+    return { isClubMember: false, balance: 0, nearestExpiryDate: null, ledger: [] };
+  }
+  const ledger = Array.isArray(customer.clubPointsLog) ? customer.clubPointsLog : [];
+  let earnedActive = 0;
+  let redeemedTotal = 0;
+  let nearestExpiryMs = null;
+
+  for (const entry of ledger) {
+    const pts = Math.max(0, Number(entry.points) || 0);
+    if (entry.type === 'redeemed') {
+      redeemedTotal += pts;
+    } else if (entry.type === 'earned') {
+      const expMs = entry.expiresAt ? new Date(entry.expiresAt).getTime() : nowMs + CLUB_POINTS_VALIDITY_MS;
+      if (expMs > nowMs) {
+        earnedActive += pts;
+        if (nearestExpiryMs === null || expMs < nearestExpiryMs) {
+          nearestExpiryMs = expMs;
+        }
+      }
+    }
+  }
+
+  // Fallback for legacy numeric field if ledger not populated yet
+  if (ledger.length === 0 && Number(customer.clubPoints) > 0) {
+    earnedActive = Number(customer.clubPoints);
+  }
+
+  const balance = Math.max(0, earnedActive - redeemedTotal);
+  return {
+    isClubMember: Boolean(customer.isClubMember || balance > 0 || (Number(customer.ordersCount) || 0) > 0),
+    balance,
+    nearestExpiryDate: nearestExpiryMs ? new Date(nearestExpiryMs).toISOString().slice(0, 10) : null,
+    ledger,
+  };
+}
+
 async function upsertBuyerCustomer(order, sourceLabel = 'Prepaid Checkout') {
   const cleanPhone = String(order.customerPhone || '').trim();
   if (!cleanPhone) return;
@@ -167,8 +208,34 @@ async function upsertBuyerCustomer(order, sourceLabel = 'Prepaid Checkout') {
     (c) => String(c.phone || '').replace(/\D/g, '').slice(-10) === digits
   );
 
+  const now = Date.now();
+  const expiresAt = new Date(now + CLUB_POINTS_VALIDITY_MS).toISOString();
+  const newLogs = [];
+  const usedPts = Math.max(0, Math.floor(Number(order.clubPointsUsed) || 0));
+  if (usedPts > 0) {
+    newLogs.push({
+      id: `pts-red-${now}`,
+      type: 'redeemed',
+      points: usedPts,
+      orderId: order.id,
+      note: `Redeemed on Order ${order.id}`,
+      createdAt: new Date(now).toISOString(),
+    });
+  }
+  newLogs.push({
+    id: `pts-earn-${now}`,
+    type: 'earned',
+    points: CLUB_POINTS_PER_ORDER,
+    orderId: order.id,
+    note: `Earned +${CLUB_POINTS_PER_ORDER} Club Points (Valid 45 days)`,
+    createdAt: new Date(now).toISOString(),
+    expiresAt,
+  });
+
   if (existingIdx >= 0) {
     const prev = customers[existingIdx];
+    const mergedLog = [...newLogs, ...(Array.isArray(prev.clubPointsLog) ? prev.clubPointsLog : [])];
+    const nextStats = computeActiveClubPoints({ ...prev, isClubMember: true, clubPointsLog: mergedLog }, now);
     customers[existingIdx] = {
       ...prev,
       name: order.customerName || prev.name,
@@ -180,10 +247,14 @@ async function upsertBuyerCustomer(order, sourceLabel = 'Prepaid Checkout') {
       status: 'Order Placed',
       ordersCount: (Number(prev.ordersCount) || 0) + 1,
       totalSpent: (Number(prev.totalSpent) || 0) + (Number(order.totalAmount) || 0),
+      isClubMember: true,
+      clubPoints: nextStats.balance,
+      clubPointsLog: mergedLog,
     };
   } else {
+    const stats = computeActiveClubPoints({ isClubMember: true, clubPointsLog: newLogs }, now);
     customers.unshift({
-      id: `cust-${Date.now()}`,
+      id: `cust-${now}`,
       name: order.customerName,
       phone: cleanPhone,
       email: order.customerEmail || '',
@@ -197,9 +268,29 @@ async function upsertBuyerCustomer(order, sourceLabel = 'Prepaid Checkout') {
       hasAbandonedCart: false,
       cartItems: [],
       cartTotal: 0,
+      isClubMember: true,
+      clubPoints: stats.balance,
+      clubPointsLog: newLogs,
     });
   }
   await saveCustomersList(customers);
+}
+
+export async function calculateClubPointsDiscount(phone, payableBeforePoints, useClubPoints = false) {
+  if (!useClubPoints || !phone) return { pointsUsed: 0, pointsDiscount: 0 };
+  const digits = String(phone).replace(/\D/g, '').slice(-10);
+  if (digits.length < 10) return { pointsUsed: 0, pointsDiscount: 0 };
+
+  const customers = await getCustomersList();
+  const customer = customers.find(
+    (c) => String(c.phone || '').replace(/\D/g, '').slice(-10) === digits
+  );
+  if (!customer) return { pointsUsed: 0, pointsDiscount: 0 };
+
+  const stats = computeActiveClubPoints(customer);
+  const maxRedeemable = Math.max(0, Math.floor(payableBeforePoints) - 1);
+  const pointsUsed = Math.min(stats.balance, maxRedeemable);
+  return { pointsUsed, pointsDiscount: pointsUsed };
 }
 
 export async function createPendingUpiOrder({
@@ -210,6 +301,7 @@ export async function createPendingUpiOrder({
   totalAmount,
   discountAmount = 0,
   couponCode = '',
+  clubPointsUsed = 0,
   utrNumber = '',
   items = [],
 }) {
@@ -225,6 +317,8 @@ export async function createPendingUpiOrder({
     totalAmount: Number(totalAmount) || 0,
     discountAmount: Number(discountAmount) || 0,
     couponCode: couponCode || '',
+    clubPointsUsed: Number(clubPointsUsed) || 0,
+    clubPointsAwarded: CLUB_POINTS_PER_ORDER,
     status: 'Pending Verification',
     paymentMethod: 'Direct UPI QR (priyayamini14@okicici)',
     paymentStatus: 'Pending Verification',
@@ -261,6 +355,7 @@ export async function confirmPendingUpiOrder(orderId) {
 
   const updatedOrder = {
     ...order,
+    clubPointsAwarded: order.clubPointsAwarded || CLUB_POINTS_PER_ORDER,
     status: 'Confirmed',
     paymentStatus: 'Paid',
     paymentConfirmedAt: new Date().toISOString(),
@@ -284,6 +379,7 @@ export async function recordVerifiedOrder({
   totalAmount,
   discountAmount = 0,
   couponCode = '',
+  clubPointsUsed = 0,
   paymentMethod = 'Razorpay (Prepaid)',
   paymentStatus = 'Paid',
   razorpayOrderId = '',
@@ -302,6 +398,8 @@ export async function recordVerifiedOrder({
     totalAmount: Number(totalAmount) || 0,
     discountAmount: Number(discountAmount) || 0,
     couponCode: couponCode || '',
+    clubPointsUsed: Number(clubPointsUsed) || 0,
+    clubPointsAwarded: CLUB_POINTS_PER_ORDER,
     status: 'Confirmed',
     paymentMethod,
     paymentStatus,

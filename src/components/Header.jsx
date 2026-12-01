@@ -1,262 +1,201 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Search,
-  User,
-  Heart,
   ShoppingBag,
   Menu,
-  LayoutDashboard,
-  MapPin,
-  ChevronDown,
+  User,
+  Heart,
   Home,
-  Tag,
+  LayoutGrid,
+  Sparkles,
+  Truck,
+  ChevronLeft,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import siteConfig from '@/data/site-config.json';
-import MegaMenu from './MegaMenu';
 import MobileDrawer from './MobileDrawer';
-import SearchModal from './SearchModal';
-import LocationPickerModal from './LocationPickerModal';
+import AccountAuthModal from './AccountAuthModal';
+import KoskiiSearchModal from './KoskiiSearchModal';
+
+const NAV_LINKS = [
+  { label: 'NEW ARRIVALS', href: '/collections/all' },
+  { label: 'SAREES', href: '/collections/sarees' },
+  { label: 'KURTA SETS', href: '/collections/kurtis' },
+  { label: 'LUXE CLUB', href: '/luxe' },
+  { label: 'LEHENGAS', href: '/collections/lehengas' },
+  { label: 'SHOP BY SIZE', href: '/#shop-by-size' },
+  { label: 'TRACK ORDER', href: '/track-order' },
+];
+
+const SLUG_LABELS = {
+  all: 'All Collections',
+  sarees: 'Sarees',
+  kurtis: 'Kurta Sets',
+  lehengas: 'Lehengas',
+  festive: 'Festive & Materials',
+  luxe: "Mini's Find Luxe",
+  account: 'My Account',
+  'track-order': 'Track Order',
+  contact: 'Contact Us',
+  checkout: 'Checkout',
+};
 
 export default function Header() {
+  const pathname = usePathname() || '/';
+  const router = useRouter();
   const { totalItems, openCart } = useCart();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeMegaMenu, setActiveMegaMenu] = useState(null);
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
-  const [deliveryPincode, setDeliveryPincode] = useState('560038');
-  const [deliveryCity, setDeliveryCity] = useState('Bengaluru');
-  const hoverTimeoutRef = useRef(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const [wishlistCount, setWishlistCount] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [announcementText, setAnnouncementText] = useState(
+    'EXTRA 5% OFF ON PREPAID ORDERS • USE CODE FLASH5 ON MIN. ₹1990 ✨'
+  );
 
-  const navigation = siteConfig.navigation || [];
+  const isHomePage = pathname === '/';
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedPin = localStorage.getItem('minisfind_pincode');
-      const savedCity = localStorage.getItem('minisfind_city');
-      if (savedPin) setDeliveryPincode(savedPin);
-      if (savedCity) setDeliveryCity(savedCity);
-    }
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleSelectLocation = (pincode, city) => {
-    setDeliveryPincode(pincode);
-    setDeliveryCity(city);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('minisfind_pincode', pincode);
-      localStorage.setItem('minisfind_city', city);
-      // Dispatch custom storage event so other components (e.g. PDP) can update in real-time
-      window.dispatchEvent(new Event('minisfind_location_changed'));
-    }
-  };
-
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const syncUser = () => {
+      try {
+        const raw = localStorage.getItem('minisfind_user');
+        setUser(raw ? JSON.parse(raw) : null);
+      } catch {}
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const syncWishlist = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('minisfind_wishlist') || '[]');
+        setWishlistCount(Array.isArray(saved) ? saved.length : 0);
+      } catch {}
+    };
+
+    syncUser();
+    syncWishlist();
+
+    const handleOpenAuth = () => setIsAuthModalOpen(true);
+    window.addEventListener('minisfind-open-auth', handleOpenAuth);
+    window.addEventListener('storage', () => {
+      syncUser();
+      syncWishlist();
+    });
+
+    fetch('/api/products')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (Array.isArray(data)) setProducts(data);
+        else if (data && Array.isArray(data.products)) setProducts(data.products);
+      })
+      .catch(() => {});
+
+    fetch('/api/config', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        if (Array.isArray(cfg?.announcements) && cfg.announcements[0]) {
+          setAnnouncementText(cfg.announcements[0]);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      window.removeEventListener('minisfind-open-auth', handleOpenAuth);
+    };
   }, []);
 
-  const handleMouseEnter = (item) => {
-    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
-    if (item.mega && item.columns) {
-      setActiveMegaMenu(item);
-    } else {
-      setActiveMegaMenu(null);
-    }
-  };
+  const hideBottomBar =
+    pathname.startsWith('/products/') ||
+    pathname.startsWith('/checkout') ||
+    pathname.startsWith('/admin');
 
-  const handleMouseLeave = () => {
-    hoverTimeoutRef.current = setTimeout(() => {
-      setActiveMegaMenu(null);
-    }, 140);
-  };
+  const pathSegment = pathname.split('/').filter(Boolean).pop() || '';
+  const mobilePageTitle =
+    SLUG_LABELS[pathSegment] ||
+    (pathSegment ? pathSegment.replace(/-/g, ' ') : "Mini's Find");
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-300 ${
-          isScrolled ? 'shadow-md border-b border-gray-200' : 'border-b border-gray-200'
-        }`}
-        onMouseLeave={handleMouseLeave}
-      >
-        {/* ========================================================= */}
-        {/* DESKTOP HEADER (lg and up) */}
-        {/* ========================================================= */}
-        <div className="hidden lg:block max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4 xl:gap-6">
-            
-            {/* Left: Mini's Find Brand Logo */}
-            <div className="flex items-center flex-shrink-0">
-              <Link href="/" className="inline-flex items-center py-2 group" aria-label="Mini's Find Home">
-                <img
-                  src="/images/logo.png"
-                  alt="Mini's Find"
-                  className="h-9 xl:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-                  width={180}
-                  height={40}
-                />
-              </Link>
-            </div>
-
-            {/* Center-Left: Exactly 6 Navigation Categories with Myntra Active Line */}
-            <nav className="flex items-center h-full space-x-1 xl:space-x-2 flex-shrink-0">
-              {navigation.map((item, idx) => {
-                const isActive = activeMegaMenu?.name === item.name;
-                return (
-                  <div
-                    key={idx}
-                    className="h-full flex items-center"
-                    onMouseEnter={() => handleMouseEnter(item)}
-                  >
-                    <Link
-                      href={item.href}
-                      className={`h-full flex items-center px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold tracking-wider uppercase transition-colors duration-150 border-b-[3px] ${
-                        isActive
-                          ? 'border-brand-accent text-brand-accent'
-                          : 'border-transparent text-gray-800 hover:text-brand-accent'
-                      }`}
-                    >
-                      <span>{item.name}</span>
-                      {item.badge && (
-                        <span className="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.2 rounded-full bg-brand-accent text-white uppercase tracking-wider">
-                          {item.badge}
-                        </span>
-                      )}
-                    </Link>
-                  </div>
-                );
-              })}
-            </nav>
-
-            {/* Center-Right: Inline Search Bar */}
-            <div className="flex items-center flex-1 justify-end max-w-xs xl:max-w-sm">
-              <div
-                onClick={() => setIsSearchOpen(true)}
-                className="relative w-full flex items-center h-10 bg-gray-100 hover:bg-gray-200/80 transition-colors rounded-full px-4 cursor-pointer group border border-transparent hover:border-gray-300"
-              >
-                <Search className="w-4 h-4 text-gray-400 group-hover:text-brand-accent transition-colors flex-shrink-0 mr-2.5" />
-                <span className="text-xs text-gray-500 font-normal truncate">
-                  Search for kurtis, sarees, sets...
-                </span>
-              </div>
-            </div>
-
-            {/* Far Right: Actions (Profile, Wishlist, Bag, Admin) - Identical Heights & Alignment */}
-            <div className="flex items-center space-x-4 xl:space-x-5 flex-shrink-0">
-              {/* Profile */}
-              <button
-                onClick={() => {
-                  alert(
-                    'Customer Account Portal:\nLog in with Mobile OTP or Email to track current and past orders, save delivery addresses, and access member benefits.'
-                  );
-                }}
-                className="flex flex-col items-center justify-center p-1 text-gray-700 hover:text-brand-accent transition group cursor-pointer min-w-[44px]"
-                title="Your Profile & Orders"
-              >
-                <User className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold uppercase tracking-wider mt-1 text-gray-700 group-hover:text-brand-accent">
-                  Profile
-                </span>
-              </button>
-
-              {/* Wishlist */}
-              <Link
-                href="/collections/all"
-                className="flex flex-col items-center justify-center p-1 text-gray-700 hover:text-brand-accent transition group cursor-pointer min-w-[44px]"
-                title="Your Wishlist"
-              >
-                <Heart className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold uppercase tracking-wider mt-1 text-gray-700 group-hover:text-brand-accent">
-                  Wishlist
-                </span>
-              </Link>
-
-              {/* Bag / Cart */}
-              <button
-                onClick={openCart}
-                className="relative flex flex-col items-center justify-center p-1 text-gray-900 hover:text-brand-accent transition group cursor-pointer min-w-[44px]"
-                aria-label="Open shopping bag"
-              >
-                <div className="relative">
-                  <ShoppingBag className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                  {totalItems > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 bg-brand-accent text-white text-[10px] font-bold h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center shadow-md font-mono">
-                      {totalItems}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider mt-1 text-gray-900 group-hover:text-brand-accent">
-                  Bag
-                </span>
-              </button>
-
-              {/* Admin Hub */}
-              <Link
-                href="/admin"
-                className="flex flex-col items-center justify-center p-1 text-gray-700 hover:text-brand-dark transition group cursor-pointer min-w-[44px]"
-                title="Admin Dashboard & Inventory"
-              >
-                <LayoutDashboard className="w-5 h-5 text-gray-700 group-hover:scale-110 group-hover:text-brand-dark transition-transform" />
-                <span className="text-[10px] font-bold uppercase tracking-wider mt-1 text-gray-700 group-hover:text-brand-dark">
-                  Admin
-                </span>
-              </Link>
-            </div>
-
-          </div>
+      {/* Desktop Sticky Header (Frozen Top) */}
+      <header className="hidden lg:block sticky top-0 z-40 bg-white border-b border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <div className="bg-[#660E21] text-white text-[11px] font-medium tracking-wider text-center py-1.5 px-3">
+          {announcementText}
         </div>
 
-        {/* ========================================================= */}
-        {/* MOBILE HEADER (lg:hidden) — Compact Myntra-Style */}
-        {/* ========================================================= */}
-        <div className="block lg:hidden">
-          {/* Top Row: Hamburger + Logo on Left, Wishlist + Bag on Right */}
-          <div className="px-3 sm:px-4 h-14 flex items-center justify-between">
-            {/* Left: Hamburger & Logo */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setIsMobileMenuOpen(true)}
-                className="p-1.5 -ml-1 text-gray-800 hover:text-black focus:outline-none"
-                aria-label="Open mobile menu"
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="h-16 flex items-center justify-between gap-6">
+            <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
+              <img src="/images/logo.png" alt="Mini's Find" className="h-8 w-auto object-contain" />
+              <span className="font-serif-editorial text-[28px] font-bold tracking-tight text-[#786762] lowercase">
+                mini&apos;s find
+              </span>
+            </Link>
+
+            {/* Desktop Search Trigger Bar */}
+            <button
+              type="button"
+              onClick={() => setIsSearchModalOpen(true)}
+              className="flex-1 max-w-xl h-10 px-4 rounded-full bg-[#FAF6F2] border border-[#FC6295]/45 hover:border-[#FC6295] flex items-center justify-between text-xs text-gray-500 transition text-left"
+            >
+              <span className="flex items-center gap-2.5">
+                <Search className="w-4 h-4 text-[#FC6295]" />
+                <span>Search Sarees, Kurta Sets, Dress Materials, Lehengas...</span>
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#FC6295]">
+                Search
+              </span>
+            </button>
+
+            <div className="flex items-center gap-5 flex-shrink-0">
+              <Link
+                href="/track-order"
+                className="flex flex-col items-center text-gray-600 hover:text-[#FC6295] transition"
               >
-                <Menu className="w-5 h-5" />
-              </button>
-
-              <Link href="/" className="inline-flex items-center py-1">
-                <img
-                  src="/images/logo.png"
-                  alt="Mini's Find"
-                  className="h-7 w-auto object-contain"
-                  width={120}
-                  height={28}
-                />
+                <Truck className="w-5 h-5 stroke-[1.75]" />
+                <span className="text-[10px] font-medium mt-0.5">Track</span>
               </Link>
-            </div>
 
-            {/* Right: ONLY Wishlist & Bag (Sleek, No Text, Exactly Like Myntra) */}
-            <div className="flex items-center gap-1.5">
               <Link
                 href="/collections/all"
-                className="p-2 text-gray-800 hover:text-brand-accent transition"
-                aria-label="Wishlist"
+                className="relative flex flex-col items-center text-gray-600 hover:text-[#FC6295] transition"
               >
-                <Heart className="w-5 h-5" />
+                <Heart className="w-5 h-5 stroke-[1.75]" />
+                <span className="text-[10px] font-medium mt-0.5">Wishlist</span>
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 right-1 bg-[#FC6295] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                href="/account"
+                className="flex flex-col items-center text-gray-600 hover:text-[#FC6295] transition"
+              >
+                <User className="w-5 h-5 stroke-[1.75]" />
+                <span className="text-[10px] font-medium mt-0.5 max-w-[68px] truncate">
+                  {user?.name || (user?.phone ? `+91 ${user.phone.slice(-4)}` : 'Account')}
+                </span>
               </Link>
 
               <button
                 onClick={openCart}
-                className="relative p-2 text-gray-800 hover:text-brand-accent transition"
-                aria-label="Shopping bag"
+                className="relative flex flex-col items-center text-gray-800 hover:text-[#FC6295] transition"
+                aria-label="Open shopping bag"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <ShoppingBag className="w-5 h-5 stroke-[1.85]" />
+                <span className="text-[10px] font-semibold mt-0.5">Bag</span>
                 {totalItems > 0 && (
-                  <span className="absolute top-1 right-1 bg-brand-accent text-white text-[9px] font-bold h-3.5 min-w-[14px] px-1 rounded-full flex items-center justify-center font-mono">
+                  <span className="absolute -top-1.5 -right-1.5 bg-[#FC6295] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow">
                     {totalItems}
                   </span>
                 )}
@@ -264,73 +203,198 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Sub-Row 1: Delivery Location Line (Myntra-Style) */}
-          <button
-            type="button"
-            onClick={() => setIsLocationModalOpen(true)}
-            className="w-full px-3.5 py-1.5 bg-gray-50 border-t border-b border-gray-100 flex items-center justify-between text-[11px] text-gray-600 hover:bg-gray-100/80 active:bg-gray-100 transition text-left cursor-pointer group"
-            aria-label="Change delivery location"
-          >
-            <span className="flex items-center gap-1 font-medium truncate">
-              <MapPin className="w-3.5 h-3.5 text-brand-accent flex-shrink-0 group-hover:scale-110 transition-transform" />
-              <span>Deliver to</span>
-              <strong className="text-gray-900 font-bold font-mono">{deliveryPincode}</strong>
-              {deliveryCity && (
-                <span className="text-gray-500 font-normal truncate max-w-[130px]">
-                  ({deliveryCity})
-                </span>
-              )}
-              <ChevronDown className="w-3 h-3 text-gray-400 flex-shrink-0 group-hover:text-gray-700" />
-            </span>
-            <span className="text-[10px] font-bold text-emerald-600 flex-shrink-0 pl-1">
-              Free Delivery
-            </span>
-          </button>
-
-          {/* Sub-Row 2: Dedicated Full-Width Pill Search Bar */}
-          <div className="px-3.5 py-2 bg-white">
-            <div
-              onClick={() => setIsSearchOpen(true)}
-              className="flex items-center w-full h-10 px-3.5 bg-white border border-gray-200 rounded-full shadow-xs cursor-pointer hover:border-gray-400 transition-colors"
-            >
-              <Search className="w-4 h-4 text-gray-400 mr-2.5 flex-shrink-0" />
-              <span className="text-xs text-gray-400 truncate">
-                Search for kurtis, sarees, suit sets...
-              </span>
-            </div>
-          </div>
+          <nav className="flex items-center justify-center gap-7 border-t border-gray-100 py-2.5">
+            {NAV_LINKS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-[11.5px] font-semibold uppercase tracking-[0.12em] transition hover:text-[#FC6295] ${
+                    isActive ? 'text-[#FC6295] underline underline-offset-4' : 'text-[#786762]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
-
-        {/* MegaMenu Dropdown (Anchored to Header) */}
-        {activeMegaMenu && (
-          <MegaMenu
-            item={activeMegaMenu}
-            onClose={() => setActiveMegaMenu(null)}
-            onMouseEnter={() => {
-              if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
-            }}
-            onMouseLeave={handleMouseLeave}
-          />
-        )}
       </header>
 
-      {/* Mobile Drawer */}
-      <MobileDrawer
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-        onOpenSearch={() => setIsSearchOpen(true)}
+      {/* MOBILE HEADER */}
+      {isHomePage ? (
+        <header
+          className={`lg:hidden fixed top-0 left-0 right-0 z-40 transition-colors duration-300 text-white px-3 pt-2.5 pb-2.5 ${
+            scrolled
+              ? 'bg-[#2A1015]/95 backdrop-blur-md shadow-md'
+              : 'bg-gradient-to-b from-black/65 via-black/30 to-transparent'
+          }`}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <Link href="/" className="flex items-center gap-1.5">
+              <span className="font-serif-editorial text-[26px] leading-none font-bold tracking-tight lowercase text-white drop-shadow-sm">
+                mini&apos;s find
+              </span>
+            </Link>
+
+            <div className="flex items-center gap-3.5">
+              <Link href="/collections/all" className="relative p-0.5" aria-label="Wishlist">
+                <Heart className="w-[21px] h-[21px] fill-white/15" />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-[#FC6295] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                href="/account"
+                className="p-0.5"
+                aria-label="Account"
+              >
+                <User className="w-[21px] h-[21px]" />
+              </Link>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsSearchModalOpen(true)}
+            className="w-full h-9 px-4 rounded-full flex items-center justify-between text-xs bg-white/15 backdrop-blur-sm border border-white/50 text-white/90 text-left"
+          >
+            <span>Search Sarees, Kurta Sets...</span>
+            <Search className="w-4 h-4 flex-shrink-0" />
+          </button>
+        </header>
+      ) : (
+        <>
+          {/* FROZEN FIXED TOP HEADER INSIDE CATEGORY / SUBPAGES (Matches attached Koskii Category Header) */}
+          <header className="lg:hidden fixed top-0 left-0 right-0 z-40 h-[52px] bg-white border-b border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] px-3 flex items-center justify-between">
+            <div className="flex items-center gap-2 min-w-0">
+              <button
+                onClick={() => (window.history.length > 1 ? router.back() : router.push('/'))}
+                className="p-1 -ml-1 text-[#786762] hover:text-[#FC6295]"
+                aria-label="Go back"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <Link href="/" className="flex items-center gap-1.5 min-w-0">
+                <img src="/images/logo.png" alt="Logo" className="w-6 h-6 object-contain flex-shrink-0" />
+                <span className="text-[15px] font-semibold text-[#786762] capitalize truncate">
+                  {mobilePageTitle}
+                </span>
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <button
+                onClick={() => setIsSearchModalOpen(true)}
+                className="p-1 text-[#786762] hover:text-[#FC6295]"
+                aria-label="Search"
+              >
+                <Search className="w-5 h-5" />
+              </button>
+
+              <Link href="/collections/all" className="relative p-1 text-[#786762]" aria-label="Wishlist">
+                <Heart className="w-5 h-5" />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#FC6295] text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link>
+
+              <button
+                onClick={openCart}
+                className="relative p-1 text-[#786762]"
+                aria-label="Bag"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                {totalItems > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#FC6295] text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                    {totalItems}
+                  </span>
+                )}
+              </button>
+            </div>
+          </header>
+          <div className="lg:hidden h-[52px]" />
+        </>
+      )}
+
+      {/* Floating White Rounded Mobile Bottom Nav Bar */}
+      {!hideBottomBar && (
+        <nav
+          aria-label="Mobile bottom navigation"
+          className="lg:hidden fixed bottom-2.5 left-3 right-3 z-40 py-2 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_6px_26px_rgba(0,0,0,0.16)] border border-gray-100 flex items-center justify-around px-2"
+        >
+          <Link
+            href="/"
+            className={`flex flex-col items-center justify-center p-1.5 transition ${
+              pathname === '/' ? 'text-[#FC6295]' : 'text-gray-600'
+            }`}
+          >
+            <Home className={`w-5 h-5 ${pathname === '/' ? 'fill-[#FC6295]/15' : ''}`} />
+          </Link>
+
+          <button
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="flex flex-col items-center justify-center p-1.5 text-gray-600 hover:text-[#FC6295]"
+            aria-label="Categories"
+          >
+            <LayoutGrid className="w-5 h-5" />
+          </button>
+
+          <Link
+            href="/luxe"
+            className={`flex flex-col items-center justify-center p-1.5 transition ${
+              pathname === '/luxe' ? 'text-[#FC6295]' : 'text-[#C89B3C]'
+            }`}
+            aria-label="Luxe Club Collection"
+          >
+            <Sparkles
+              className={`w-5 h-5 ${
+                pathname === '/luxe' ? 'fill-[#FC6295]/20' : 'fill-[#C89B3C]/20'
+              }`}
+            />
+          </Link>
+
+          <button
+            onClick={openCart}
+            className="relative flex flex-col items-center justify-center p-1.5 text-gray-700"
+            aria-label="Shopping Bag"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {totalItems > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 bg-[#FC6295] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                {totalItems}
+              </span>
+            )}
+          </button>
+
+          <Link
+            href="/account"
+            className={`flex flex-col items-center justify-center p-1.5 transition ${
+              pathname === '/account' ? 'text-[#FC6295]' : 'text-gray-600 hover:text-[#FC6295]'
+            }`}
+            aria-label="Account"
+          >
+            <User className={`w-5 h-5 ${pathname === '/account' ? 'fill-[#FC6295]/15' : ''}`} />
+          </Link>
+        </nav>
+      )}
+
+      <MobileDrawer isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+      <AccountAuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onAuthChanged={(u) => setUser(u)}
       />
-
-      {/* Search Modal */}
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-
-      {/* Location Picker Modal (Device GPS Detection) */}
-      <LocationPickerModal
-        isOpen={isLocationModalOpen}
-        onClose={() => setIsLocationModalOpen(false)}
-        currentPincode={deliveryPincode}
-        currentCity={deliveryCity}
-        onSelectLocation={handleSelectLocation}
+      <KoskiiSearchModal
+        isOpen={isSearchModalOpen}
+        onClose={() => setIsSearchModalOpen(false)}
+        initialProducts={products}
       />
     </>
   );

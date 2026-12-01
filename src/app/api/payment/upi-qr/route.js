@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getOrdersList } from '@/lib/db';
 import {
+  calculateClubPointsDiscount,
   calculateCouponDiscount,
   createPendingUpiOrder,
   validateCartInventory,
@@ -79,7 +80,13 @@ export async function POST(request) {
     }
 
     const { discount, appliedCoupon } = calculateCouponDiscount(couponCode, inv.subtotal);
-    const finalTotal = Math.max(1, inv.subtotal - discount);
+    const afterCoupon = Math.max(1, inv.subtotal - discount);
+    const { pointsUsed, pointsDiscount } = await calculateClubPointsDiscount(
+      cleanPhone,
+      afterCoupon,
+      Boolean(body.useClubPoints)
+    );
+    const finalTotal = Math.max(1, afterCoupon - pointsDiscount);
 
     const newOrder = await createPendingUpiOrder({
       customerName: cleanName,
@@ -87,8 +94,9 @@ export async function POST(request) {
       customerEmail: String(customerEmail || '').trim(),
       shippingAddress: cleanAddress,
       totalAmount: finalTotal,
-      discountAmount: discount,
+      discountAmount: discount + pointsDiscount,
       couponCode: appliedCoupon,
+      clubPointsUsed: pointsUsed,
       utrNumber: String(utrNumber || '').trim(),
       items: inv.verifiedItems,
     });
