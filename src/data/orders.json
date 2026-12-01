@@ -1,0 +1,155 @@
+[
+  {
+    "id": "MF-19432",
+    "customerName": "Yamini",
+    "customerPhone": "+91 9944011620",
+    "customerEmail": "rajkumar@getmason.io",
+    "shippingAddress": "No.8, vattamalaipalayam, Coimbatore, Tamilnadu, 641022",
+    "totalAmount": 1998,
+    "discountAmount": 200,
+    "couponCode": "LIBAS200",
+    "status": "Dispatched",
+    "paymentMethod": "Razorpay (Sandbox Test)",
+    "paymentStatus": "Paid",
+    "razorpayOrderId": "order_test_1796105854582",
+    "razorpayPaymentId": "pay_test_1796105893939",
+    "courier": "Delhivery Express",
+    "trackingNumber": "DEL38264411IN",
+    "trackingUrl": "https://www.delhivery.com/track/package/DEL38264411IN",
+    "createdAt": "2026-12-01 06:18:13",
+    "items": [
+      {
+        "key": "suit-chanderi-emerald-set-3XL-Emerald Green",
+        "id": "suit-chanderi-emerald-set",
+        "slug": "chanderi-zari-kurta-pant-dupatta-set-emerald",
+        "name": "3-Piece Chanderi Zari Kurta, Pant & Dupatta Set - Emerald Green",
+        "price": 1499,
+        "originalPrice": 2999,
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "category": "churidars",
+        "size": "3XL",
+        "color": "Emerald Green",
+        "quantity": 1
+      },
+      {
+        "key": "kurti-peach-floral-anarkali-L-Powder Blue",
+        "id": "kurti-peach-floral-anarkali",
+        "slug": "peach-floral-block-print-anarkali-kurti",
+        "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
+        "price": 699,
+        "originalPrice": 1399,
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "category": "kurtis",
+        "size": "L",
+        "color": "Powder Blue",
+        "quantity": 1
+      }
+    ],
+    "updatedAt": "2026-12-01T06:19:49.405Z"
+  },
+  {
+    "id": "MF-75933",
+    "customerName": "Yamini",
+    "customerPhone": "9944011620",
+    "customerEmail": "",
+    "shippingAddress": "TF3, Blue Mount Enclave, Vattamalaipalayam",
+    "totalAmount": 699,
+    "discountAmount": 0,
+    "couponCode": "",
+    "status": "Dispatched",
+    "paymentMethod": "Razorpay (Sandbox Test)",
+    "paymentStatus": "Paid",
+    "razorpayOrderId": "order_test_1796104375986",
+    "razorpayPaymentId": "pay_test_1796104383183",
+    "courier": "Delhivery Express",
+    "trackingNumber": "DEL29836907IN",
+    "trackingUrl": "https://www.delhivery.com/track/package/DEL29836907IN",
+    "createdAt": "2026-12-01 05:53:03",
+    "items": [
+      {
+        "key": "kurti-peach-floral-anarkali-S-Sage Green",
+        "id": "kurti-peach-floral-anarkali",
+        "slug": "peach-floral-block-print-anarkali-kurti",
+        "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
+        "price": 699,
+        "originalPrice": 1399,
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "category": "kurtis",
+        "size": "S",
+        "color": "Sage Green",
+        "quantity": 1
+      }
+    ],
+    "updatedAt": "2026-12-01T06:19:51.193Z"
+  },
+  {
+    "id": "MF-98214",
+    "customerName": "Rhea Kapoor",
+    "customerPhone": "+91 98201 12345",
+    "customerEmail": "rhea.kapoor@gmail.com",
+    "shippingAddress": "A-402, Sea Green Heights, Worli Sea Face, Mumbai 400018",
+    "totalAmount": 1799,
+    "status": "Dispatched",
+    "paymentMethod": "UPI / Prepaid",
+    "courier": "Delhivery Express",
+    "trackingNumber": "DEL982149021IN",
+    "trackingUrl": "https://www.delhivery.com/track/package/DEL982149021IN",
+    "createdAt": "2026-10-14 18:30:00",
+    "items": [
+      {
+        "id": "suit-chanderi-emerald-set",
+        "name": "Emerald Green Chanderi Silk 3-Piece Suit",
+        "price": 1799,
+        "quantity": 1,
+        "size": "M"
+      }
+    ],
+    "updatedAt": "2026-10-14T17:43:30.909Z"
+  },
+  {
+    "id": "MF-98198",
+    "customerName": "Pooja Verma",
+    "customerPhone": "+91 97112 34567",
+    "customerEmail": "pooja.v92@yahoo.com",
+    "shippingAddress": "House 14, Block C, Greater Kailash 1, New Delhi 110048",
+    "totalAmount": 1499,
+    "status": "Dispatched",
+    "paymentMethod": "Cash on Delivery",
+    "courier": "Bluedart Air",
+    "trackingNumber": "BLU77382910IN",
+    "trackingUrl": "https://www.bluedart.com/tracking/BLU77382910IN",
+    "createdAt": "2026-10-14 14:10:00",
+    "items": [
+      {
+        "id": "kurti-peach-floral-anarkali",
+        "name": "Peach Pure Mulmul Anarkali Kurta Set",
+        "price": 1499,
+        "quantity": 1,
+        "size": "S"
+      }
+    ]
+  },
+  {
+    "id": "MF-98150",
+    "customerName": "Tanvi Joshi",
+    "customerPhone": "+91 98220 44556",
+    "customerEmail": "tanvi.j@gmail.com",
+    "shippingAddress": "Flat 8, Mayur Park, Baner Road, Pune 411045",
+    "totalAmount": 1799,
+    "status": "Delivered",
+    "paymentMethod": "Credit Card",
+    "courier": "DTDC Express",
+    "trackingNumber": "DTD99182371IN",
+    "trackingUrl": "https://www.dtdc.in/tracking/DTD99182371IN",
+    "createdAt": "2026-10-12 11:20:00",
+    "items": [
+      {
+        "id": "suit-chanderi-emerald-set",
+        "name": "Emerald Green Chanderi Silk 3-Piece Suit",
+        "price": 1799,
+        "quantity": 1,
+        "size": "L"
+      }
+    ]
+  }
+]

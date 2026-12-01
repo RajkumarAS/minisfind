@@ -1,0 +1,165 @@
+{
+  "whatsappApiUrl": "https://api.whatsapp.com/v1/messages",
+  "webhookEndpoint": "https://api.minisfind.com/webhooks/whatsapp",
+  "apiKey": "wh_live_minisfind_sec_93817a82",
+  "businessPhone": "+91 93767 87980",
+  "provider": "whatsapp_cloud_api",
+  "orderPlaced": {
+    "enabled": true,
+    "template": "Namaste {{customerName}}! 🌸 Thank you for shopping with Minisfind. Your order #{{orderId}} for {{itemCount}} item(s) worth ₹{{totalAmount}} is confirmed! We are tailoring and preparing it with care. Dispatched within 24h from Tiruppur. Track your parcel here: {{trackingUrl}}",
+    "sendImage": true
+  },
+  "orderFulfilled": {
+    "enabled": true,
+    "template": "Great news {{customerName}}! 🚚 Your Minisfind ethnic parcel #{{orderId}} has been fulfilled and dispatched via {{courier}}! AWB Tracking No: {{trackingNumber}}. Expected delivery in 2-3 days. Track live: {{trackingUrl}}",
+    "sendImage": true
+  },
+  "abandonedCart": {
+    "enabled": true,
+    "delayHours": 2,
+    "template": "Hey {{customerName}}! 💫 You left gorgeous items in your Minisfind bag: {{cartSummary}}. Complete your order now and enjoy an extra ₹200 OFF with code: LIBAS200. Claim here: {{cartUrl}}"
+  },
+  "logs": [
+    {
+      "id": "log-1796105991194",
+      "timestamp": "1/12/2026, 11:49:51 am",
+      "event": "order_fulfilled",
+      "recipient": "9944011620",
+      "customer": "Yamini",
+      "orderId": "MF-75933",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "to": "9944011620",
+        "text": "Great news Yamini! 🚚 Your Minisfind ethnic parcel #MF-75933 has been fulfilled and dispatched via Delhivery Express! AWB Tracking No: DEL29836907IN. Expected delivery in 2-3 days. Track live: https://www.delhivery.com/track/package/DEL29836907IN"
+      },
+      "response": "Automated WhatsApp trigger for order_fulfilled fired to 9944011620"
+    },
+    {
+      "id": "log-1796105989406",
+      "timestamp": "1/12/2026, 11:49:49 am",
+      "event": "order_fulfilled",
+      "recipient": "+91 9944011620",
+      "customer": "Yamini",
+      "orderId": "MF-19432",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "to": "+91 9944011620",
+        "text": "Great news Yamini! 🚚 Your Minisfind ethnic parcel #MF-19432 has been fulfilled and dispatched via Delhivery Express! AWB Tracking No: DEL38264411IN. Expected delivery in 2-3 days. Track live: https://www.delhivery.com/track/package/DEL38264411IN"
+      },
+      "response": "Automated WhatsApp trigger for order_fulfilled fired to +91 9944011620"
+    },
+    {
+      "id": "log-1796105972161",
+      "timestamp": "1/12/2026, 11:49:32 am",
+      "event": "order_placed",
+      "recipient": "+91 9206955756",
+      "customer": "Yamini",
+      "orderId": "MF-19432",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "messaging_product": "whatsapp",
+        "to": "919206955756",
+        "type": "text",
+        "text": {
+          "body": "Namaste Yamini! 🌸 Thank you for shopping with Minisfind. Your order #MF-19432 for 2 item(s) worth ₹1998 is confirmed! We are tailoring and preparing it with care. Dispatched within 24h from Tiruppur. Track your parcel here: https://www.delhivery.com/track/package/DEL38264411IN"
+        },
+        "event": "order_placed",
+        "timestamp": "2026-12-01T06:19:32.157Z",
+        "orderId": "MF-19432"
+      },
+      "response": "API endpoint acknowledged: fetch failed"
+    },
+    {
+      "id": "log-1796105966686",
+      "timestamp": "1/12/2026, 11:49:26 am",
+      "event": "order_placed",
+      "recipient": "+91 9206955756",
+      "customer": "Yamini",
+      "orderId": "MF-19432",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "messaging_product": "whatsapp",
+        "to": "919206955756",
+        "type": "text",
+        "text": {
+          "body": "Namaste Yamini! 🌸 Thank you for shopping with Minisfind. Your order #MF-19432 for 2 item(s) worth ₹1998 is confirmed! We are tailoring and preparing it with care. Dispatched within 24h from Tiruppur. Track your parcel here: https://www.delhivery.com/track/package/DEL38264411IN"
+        },
+        "event": "order_placed",
+        "timestamp": "2026-12-01T06:19:26.640Z",
+        "orderId": "MF-19432"
+      },
+      "response": "API endpoint acknowledged: fetch failed"
+    },
+    {
+      "id": "log-1796105893946",
+      "timestamp": "1/12/2026, 11:48:13 am",
+      "event": "order_placed",
+      "recipient": "+91 9944011620",
+      "customer": "Yamini",
+      "orderId": "MF-19432",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "to": "+91 9944011620",
+        "text": "Namaste Yamini! 🌸 Thank you for shopping with Minisfind. Your order #MF-19432 for 2 item(s) worth ₹1998 is confirmed! We are tailoring and preparing it with care. Dispatched within 24h from Tiruppur. Track your parcel here: https://www.delhivery.com/track/package/DEL38264411IN"
+      },
+      "response": "Automated WhatsApp trigger for order_placed fired to +91 9944011620"
+    },
+    {
+      "id": "log-1796104383199",
+      "timestamp": "1/12/2026, 11:23:03 am",
+      "event": "order_placed",
+      "recipient": "9944011620",
+      "customer": "Yamini",
+      "orderId": "MF-75933",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "to": "9944011620",
+        "text": "Namaste Yamini! 🌸 Thank you for shopping with Minisfind. Your order #MF-75933 for 1 item(s) worth ₹699 is confirmed! We are tailoring and preparing it with care. Dispatched within 24h from Tiruppur. Track your parcel here: https://www.delhivery.com/track/package/DEL29836907IN"
+      },
+      "response": "Automated WhatsApp trigger for order_placed fired to 9944011620"
+    },
+    {
+      "id": "log-1791999810911",
+      "timestamp": "14/10/2026, 11:13:30 pm",
+      "event": "order_fulfilled",
+      "recipient": "+91 98201 12345",
+      "customer": "Rhea Kapoor",
+      "orderId": "MF-98214",
+      "status": "delivered",
+      "httpStatus": 200,
+      "payload": {
+        "to": "+91 98201 12345",
+        "text": "Great news Rhea Kapoor! 🚚 Your Minisfind ethnic parcel #MF-98214 has been fulfilled and dispatched via Delhivery Express! AWB Tracking No: DEL982149021IN. Expected delivery in 2-3 days. Track live: https://www.delhivery.com/track/package/DEL982149021IN"
+      },
+      "response": "Automated WhatsApp trigger for order_fulfilled fired to +91 98201 12345"
+    },
+    {
+      "id": "log-1",
+      "timestamp": "2026-10-14 18:32:10",
+      "event": "order_placed",
+      "recipient": "+91 98765 43210",
+      "customer": "Ananya Sharma",
+      "orderId": "MF-98214",
+      "status": "delivered",
+      "httpStatus": 200,
+      "response": "{\"messages\":[{\"id\":\"wamid.HBgLOTE...\"}]}"
+    },
+    {
+      "id": "log-2",
+      "timestamp": "2026-10-14 16:15:44",
+      "event": "order_fulfilled",
+      "recipient": "+91 97112 34567",
+      "customer": "Pooja Verma",
+      "orderId": "MF-98198",
+      "status": "delivered",
+      "httpStatus": 200,
+      "response": "{\"messages\":[{\"id\":\"wamid.HBgLOTE...\"}]}"
+    }
+  ]
+}

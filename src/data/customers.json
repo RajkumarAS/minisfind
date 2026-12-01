@@ -1,0 +1,277 @@
+[
+  {
+    "id": "cust-1796105890780",
+    "name": "Riyaan",
+    "phone": "+91 9206955756",
+    "email": "rajkumar@getmason.io",
+    "city": "Coimbatore",
+    "source": "Kwik Checkout Address",
+    "status": "Cart Abandoned",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "Just now",
+    "joinedDate": "2026-12-01",
+    "hasAbandonedCart": true,
+    "cartItems": [
+      {
+        "key": "suit-chanderi-emerald-set-3XL-Emerald Green",
+        "id": "suit-chanderi-emerald-set",
+        "name": "3-Piece Chanderi Zari Kurta, Pant & Dupatta Set - Emerald Green",
+        "slug": "chanderi-zari-kurta-pant-dupatta-set-emerald",
+        "price": 1499,
+        "originalPrice": 2999,
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "category": "churidars",
+        "size": "3XL",
+        "color": "Emerald Green",
+        "quantity": 1
+      },
+      {
+        "key": "kurti-peach-floral-anarkali-L-Powder Blue",
+        "id": "kurti-peach-floral-anarkali",
+        "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
+        "slug": "peach-floral-block-print-anarkali-kurti",
+        "price": 699,
+        "originalPrice": 1399,
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "category": "kurtis",
+        "size": "L",
+        "color": "Powder Blue",
+        "quantity": 1
+      }
+    ],
+    "cartTotal": 1998,
+    "otpVerified": true
+  },
+  {
+    "id": "cust-1796105851006",
+    "name": "Yamini",
+    "phone": "+91 9944011620",
+    "email": "rajkumar@getmason.io",
+    "city": "Coimbatore",
+    "source": "Kwik Checkout Address",
+    "status": "Order Placed",
+    "ordersCount": 1,
+    "totalSpent": 1998,
+    "lastActive": "Just now",
+    "joinedDate": "2026-12-01",
+    "hasAbandonedCart": false,
+    "cartItems": [],
+    "cartTotal": 0
+  },
+  {
+    "id": "cust-1796104347962",
+    "name": "Yamini",
+    "phone": "9944011620",
+    "email": "",
+    "city": "India",
+    "source": "Cart Drawer Lead Capture",
+    "status": "Order Placed",
+    "ordersCount": 1,
+    "totalSpent": 699,
+    "lastActive": "Just now",
+    "joinedDate": "2026-12-01",
+    "hasAbandonedCart": false,
+    "cartItems": [],
+    "cartTotal": 0
+  },
+  {
+    "id": "cust-1791999942263",
+    "name": "Rajkumar",
+    "phone": "9206955756",
+    "email": "",
+    "city": "India",
+    "source": "Cart Drawer Lead Capture",
+    "status": "Cart Abandoned",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "Just now",
+    "joinedDate": "2026-10-14",
+    "hasAbandonedCart": true,
+    "cartItems": [
+      {
+        "key": "kurti-peach-floral-anarkali-L-Powder Blue",
+        "id": "kurti-peach-floral-anarkali",
+        "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
+        "slug": "peach-floral-block-print-anarkali-kurti",
+        "price": 699,
+        "originalPrice": 1399,
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "category": "kurtis",
+        "size": "L",
+        "color": "Powder Blue",
+        "quantity": 1
+      },
+      {
+        "key": "suit-chanderi-emerald-set-S-Emerald Green",
+        "id": "suit-chanderi-emerald-set",
+        "name": "3-Piece Chanderi Zari Kurta, Pant & Dupatta Set - Emerald Green",
+        "slug": "chanderi-zari-kurta-pant-dupatta-set-emerald",
+        "price": 1499,
+        "originalPrice": 2999,
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "category": "churidars",
+        "size": "S",
+        "color": "Emerald Green",
+        "quantity": 1
+      }
+    ],
+    "cartTotal": 2198
+  },
+  {
+    "id": "cust-1",
+    "name": "Rhea Kapoor",
+    "phone": "+91 98201 12345",
+    "email": "rhea.kapoor@gmail.com",
+    "city": "Mumbai, Maharashtra",
+    "source": "Logged In Customer",
+    "status": "VIP Customer",
+    "ordersCount": 4,
+    "totalSpent": 7496,
+    "lastActive": "15 mins ago",
+    "joinedDate": "2026-08-12",
+    "hasAbandonedCart": false,
+    "cartItems": [],
+    "cartTotal": 0
+  },
+  {
+    "id": "cust-2",
+    "name": "Pooja Verma",
+    "phone": "+91 97112 34567",
+    "email": "pooja.v92@yahoo.com",
+    "city": "South Delhi, Delhi",
+    "source": "Logged In Customer",
+    "status": "Repeat Buyer",
+    "ordersCount": 2,
+    "totalSpent": 2998,
+    "lastActive": "2 hours ago",
+    "joinedDate": "2026-09-04",
+    "hasAbandonedCart": false,
+    "cartItems": [],
+    "cartTotal": 0
+  },
+  {
+    "id": "lead-3",
+    "name": "Ananya Mukherjee",
+    "phone": "+91 98300 98765",
+    "email": "ananya.mukh@gmail.com",
+    "city": "Kolkata, West Bengal",
+    "source": "Cart Phone Form",
+    "status": "Cart Abandoned",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "25 mins ago",
+    "joinedDate": "2026-10-14",
+    "hasAbandonedCart": true,
+    "cartTotal": 2098,
+    "cartItems": [
+      {
+        "id": "kurti-peach-floral-anarkali",
+        "name": "Peach Pure Mulmul Anarkali Kurta Set",
+        "price": 1499,
+        "quantity": 1,
+        "size": "L",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=400&auto=format&fit=crop"
+      },
+      {
+        "id": "bottom-cotton-cigarette-pant",
+        "name": "Tailored Cigarette Pants with Pockets",
+        "price": 599,
+        "quantity": 1,
+        "size": "L",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=400&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": "lead-4",
+    "name": "Meera Krishnan",
+    "phone": "+91 94440 56789",
+    "email": "meera.krish@outlook.com",
+    "city": "Chennai, Tamil Nadu",
+    "source": "Cart Phone Form",
+    "status": "Cart Abandoned",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "1 hour ago",
+    "joinedDate": "2026-10-14",
+    "hasAbandonedCart": true,
+    "cartTotal": 3598,
+    "cartItems": [
+      {
+        "id": "suit-chanderi-emerald-set",
+        "name": "Emerald Green Chanderi Silk 3-Piece Suit",
+        "price": 1799,
+        "quantity": 2,
+        "size": "M",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=400&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": "lead-5",
+    "name": "Sneha Roy",
+    "phone": "+91 99000 87654",
+    "email": "sneha.roy.blr@gmail.com",
+    "city": "Bengaluru, Karnataka",
+    "source": "Newsletter & Phone Popup",
+    "status": "Cart Abandoned",
+    "ordersCount": 1,
+    "totalSpent": 1299,
+    "lastActive": "3 hours ago",
+    "joinedDate": "2026-09-20",
+    "hasAbandonedCart": true,
+    "cartTotal": 1299,
+    "cartItems": [
+      {
+        "id": "dress-tiered-blockprint-sage",
+        "name": "Sage Green Tiered Mulmul Maxi Dress",
+        "price": 1299,
+        "quantity": 1,
+        "size": "S",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=400&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": "cust-6",
+    "name": "Tanvi Joshi",
+    "phone": "+91 98220 44556",
+    "email": "tanvi.j@gmail.com",
+    "city": "Pune, Maharashtra",
+    "source": "Logged In Customer",
+    "status": "Active Buyer",
+    "ordersCount": 1,
+    "totalSpent": 1799,
+    "lastActive": "Yesterday",
+    "joinedDate": "2026-10-02",
+    "hasAbandonedCart": false,
+    "cartItems": [],
+    "cartTotal": 0
+  },
+  {
+    "id": "lead-7",
+    "name": "Kavita Rao",
+    "phone": "+91 98490 33445",
+    "email": "kavita.hyd@gmail.com",
+    "city": "Hyderabad, Telangana",
+    "source": "Cart Phone Form",
+    "status": "Cart Abandoned",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastActive": "Yesterday",
+    "joinedDate": "2026-10-13",
+    "hasAbandonedCart": true,
+    "cartTotal": 2499,
+    "cartItems": [
+      {
+        "id": "saree-floral-organza-pink",
+        "name": "Rose Pink Scalloped Organza Saree",
+        "price": 2499,
+        "quantity": 1,
+        "size": "Free Size",
+        "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=400&auto=format&fit=crop"
+      }
+    ]
+  }
+]

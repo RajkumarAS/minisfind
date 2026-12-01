@@ -1,0 +1,712 @@
+{
+  "brand": {
+    "name": "Mini's Find",
+    "wordmark": "Mini's Find",
+    "logo": "/images/logo.png",
+    "logoWhite": "/images/logo-white.png",
+    "tagline": "Contemporary Indian Ethnic & Festive Wear For Women",
+    "currency": "₹",
+    "freeShippingThreshold": 499
+  },
+  "announcements": [
+    "🌸 Flat ₹200 OFF on Your First Order — Use Code: LIBAS200",
+    "✨ Pure Mulmul Cotton & Chanderi Silk Festive Drops Now Live",
+    "🚚 100% Free Shipping on Prepaid Orders Above ₹499",
+    "💫 Deep Functional Pockets in Every Kurta & Palazzo",
+    "⚡ 7-Day Hassle-Free Doorstep Size Exchanges Across India"
+  ],
+  "navigation": [
+    {
+      "name": "New Drop",
+      "href": "/collections/new-arrivals",
+      "badge": "FRESH",
+      "mega": true,
+      "columns": [
+        {
+          "title": "New In Collection",
+          "links": [
+            {
+              "name": "Kurtis",
+              "href": "/collections/kurtis"
+            },
+            {
+              "name": "Kurta sets",
+              "href": "/collections/churidars"
+            },
+            {
+              "name": "Tissue silk sarees",
+              "href": "/collections/sarees"
+            },
+            {
+              "name": "Festive short tops",
+              "href": "/collections/tops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kurtis",
+      "href": "/collections/kurtis",
+      "badge": null,
+      "mega": true,
+      "columns": [
+        {
+          "title": "Kurtis Styles & Fabrics",
+          "links": [
+            {
+              "name": "Embroidery",
+              "href": "/collections/kurtis?style=embroidery"
+            },
+            {
+              "name": "Plain",
+              "href": "/collections/kurtis?style=plain"
+            },
+            {
+              "name": "Cotton",
+              "href": "/collections/kurtis?fabric=cotton"
+            },
+            {
+              "name": "Malgalagiri cotton",
+              "href": "/collections/kurtis?fabric=mangalagiri"
+            },
+            {
+              "name": "College wear kurtis",
+              "href": "/collections/kurtis?occasion=college"
+            },
+            {
+              "name": "Festive wear kurtis",
+              "href": "/collections/kurtis?occasion=festive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kurta set",
+      "href": "/collections/churidars",
+      "badge": null,
+      "mega": true,
+      "columns": [
+        {
+          "title": "Kurta Set Silhouettes",
+          "links": [
+            {
+              "name": "Kurta pant sets",
+              "href": "/collections/churidars?type=pant-set"
+            },
+            {
+              "name": "Co-ord sets",
+              "href": "/collections/churidars?type=co-ord"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sarees",
+      "href": "/collections/sarees",
+      "badge": null,
+      "mega": true,
+      "columns": [
+        {
+          "title": "Silk & Festive Sarees",
+          "links": [
+            {
+              "name": "Tissue silk",
+              "href": "/collections/sarees?fabric=tissue-silk"
+            },
+            {
+              "name": "Soft silk",
+              "href": "/collections/sarees?fabric=soft-silk"
+            },
+            {
+              "name": "Mysore silk",
+              "href": "/collections/sarees?fabric=mysore-silk"
+            },
+            {
+              "name": "Georgette saree",
+              "href": "/collections/sarees?fabric=georgette"
+            },
+            {
+              "name": "Chiffon saree",
+              "href": "/collections/sarees?fabric=chiffon"
+            }
+          ]
+        },
+        {
+          "title": "Cotton Sarees",
+          "links": [
+            {
+              "name": "Mul mul cotton",
+              "href": "/collections/sarees?fabric=mulmul"
+            },
+            {
+              "name": "Kadhi cotton",
+              "href": "/collections/sarees?fabric=khadi"
+            },
+            {
+              "name": "Chettinad cotton",
+              "href": "/collections/sarees?fabric=chettinad"
+            },
+            {
+              "name": "Kerala cotton",
+              "href": "/collections/sarees?fabric=kerala-cotton"
+            },
+            {
+              "name": "Kalyani cotton",
+              "href": "/collections/sarees?fabric=kalyani-cotton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Short tops",
+      "href": "/collections/tops",
+      "badge": null,
+      "mega": true,
+      "columns": [
+        {
+          "title": "Short Tops & Tunics",
+          "links": [
+            {
+              "name": "Peplum tops",
+              "href": "/collections/tops?type=peplum"
+            },
+            {
+              "name": "Short tunics",
+              "href": "/collections/tops?type=tunic"
+            },
+            {
+              "name": "Cotton shirts",
+              "href": "/collections/tops?type=shirt"
+            },
+            {
+              "name": "Embroidered tops",
+              "href": "/collections/tops?type=embroidered"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sale",
+      "href": "/collections/combos",
+      "badge": "50% OFF",
+      "mega": true,
+      "columns": [
+        {
+          "title": "Special Offers",
+          "links": [
+            {
+              "name": "Flat 50% OFF",
+              "href": "/collections/combos?discount=50"
+            },
+            {
+              "name": "Kurti combos (Set of 2)",
+              "href": "/collections/combos"
+            },
+            {
+              "name": "Under ₹699 Store",
+              "href": "/collections/kurtis?maxPrice=699"
+            },
+            {
+              "name": "Clearance Deals",
+              "href": "/collections/combos"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "heroSlides": [
+    {
+      "id": 1,
+      "tag": "FESTIVE COLLECTION '26",
+      "headline": "Graceful Indian Silhouettes / Crafted For The Modern Woman",
+      "subtext": "Exquisite Anarkalis, Chanderi suit sets, and breathable mulmul cotton kurtis with deep pockets. Starting at ₹549.",
+      "ctaText": "Shop Suit Sets",
+      "ctaLink": "/collections/churidars",
+      "secondaryCtaText": "Explore Kurtis",
+      "secondaryCtaLink": "/collections/kurtis",
+      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1600&auto=format&fit=crop",
+      "mobileImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+      "badgeText": "100% Pure Mulmul Cotton",
+      "showTag": true,
+      "showHeadline": true,
+      "showSubtext": true,
+      "showCta": true,
+      "showSecondaryCta": true,
+      "showBadge": true
+    },
+    {
+      "id": 2,
+      "tag": "DRESSES & FUSION WEAR",
+      "headline": "Breezy Ethnic Dresses / Tiered Maxis & Block Prints",
+      "subtext": "Designed for festive brunches and effortless celebrations. Lightweight, twirl-worthy, and wrinkle-resistant.",
+      "ctaText": "Shop Dresses",
+      "ctaLink": "/collections/dresses",
+      "secondaryCtaText": "View Best Sellers",
+      "secondaryCtaLink": "/collections/best-sellers",
+      "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1600&auto=format&fit=crop",
+      "mobileImage": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+      "badgeText": "Functional Pockets in Every Piece",
+      "showTag": true,
+      "showHeadline": true,
+      "showSubtext": true,
+      "showCta": true,
+      "showSecondaryCta": true,
+      "showBadge": true
+    },
+    {
+      "id": 3,
+      "tag": "HANDCRAFTED SAREES",
+      "headline": "Organza, Georgette & Silks / Timeless 6-Yard Elegance",
+      "subtext": "Delicate floral motifs, zari borders, and contemporary ready-to-drape fabrics for modern celebrations.",
+      "ctaText": "Explore Sarees",
+      "ctaLink": "/collections/sarees",
+      "secondaryCtaText": "Shop Bottoms",
+      "secondaryCtaLink": "/collections/leggings",
+      "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1600&auto=format&fit=crop",
+      "mobileImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+      "badgeText": "Extra 10% Off Prepaid Orders",
+      "showTag": true,
+      "showHeadline": true,
+      "showSubtext": true,
+      "showCta": true,
+      "showSecondaryCta": true,
+      "showBadge": true
+    }
+  ],
+  "features": [
+    {
+      "icon": "Sparkles",
+      "title": "Flattering Indian Fit",
+      "desc": "Anatomically mapped tailoring tested on 15,000+ Indian body shapes"
+    },
+    {
+      "icon": "ShieldCheck",
+      "title": "Premium Pure Fabrics",
+      "desc": "100% combed mulmul cotton, breathable Liva rayon, and Chanderi silk"
+    },
+    {
+      "icon": "Smile",
+      "title": "Pockets In Every Kurta",
+      "desc": "Thoughtful, deep functional side pockets that hold your phone effortlessly"
+    },
+    {
+      "icon": "Truck",
+      "title": "Doorstep Delivery",
+      "desc": "Dispatched within 24h across India with hassle-free size exchanges"
+    }
+  ],
+  "whyMinisfind": {
+    "badge": "THE MINISFIND WOMEN'S PHILOSOPHY",
+    "headline": "Why Indian Women Deserve Better Ethnicwear",
+    "statement": "Minisfind was born from a desire to solve real problems women face with everyday ethnicwear: stiff synthetic polyester, scratchy seams, color bleeding after two washes, and zero pockets. We craft contemporary kurtis, suit sets, and dresses that celebrate your heritage with unmatched ease.",
+    "highlights": [
+      {
+        "title": "Deep Functional Pockets",
+        "description": "Every kurta, palazzo, and ethnic dress is designed with reinforced deep side pockets that discreetly hold your smartphone and essentials."
+      },
+      {
+        "title": "Zero Color Bleed Guarantee",
+        "description": "Our vegetable and reactive dyes are triple enzyme-washed to stay vivid and radiant across 40+ machine cycles."
+      },
+      {
+        "title": "Breathable All-Day Comfort",
+        "description": "Airy cotton mulmul and Liva-certified rayons that let your skin breathe through humid summers and long festive gatherings."
+      }
+    ],
+    "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+  },
+  "shopTheLook": {
+    "title": "Shop The Festive Ensemble",
+    "subtitle": "Tap the glowing hotspots to preview and instantly add each handcrafted piece to your bag.",
+    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1600&auto=format&fit=crop",
+    "hotspots": [
+      {
+        "id": "look-1",
+        "x": 50,
+        "y": 35,
+        "productId": "kurti-chanderi-emerald-set",
+        "title": "Chanderi Zari Kurta & Pant Set",
+        "price": 1499,
+        "originalPrice": 2999,
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=600&auto=format&fit=crop"
+      },
+      {
+        "id": "look-2",
+        "x": 52,
+        "y": 72,
+        "productId": "bottom-cotton-cigarette-pant",
+        "title": "Tailored Cigarette Pants with Pockets",
+        "price": 599,
+        "originalPrice": 999,
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=600&auto=format&fit=crop"
+      }
+    ]
+  },
+  "marqueeText": [
+    "100% PURE MULMUL COTTON",
+    "DEEP FUNCTIONAL POCKETS IN EVERY KURTA",
+    "ZERO COLOR BLEEDING PROMISE",
+    "INCLUSIVE SIZING XS TO 4XL",
+    "FREE PREPAID SHIPPING ABOVE ₹499",
+    "HANDCRAFTED ZARI & CHIKANKARI",
+    "EASY 7-DAY DOORSTEP EXCHANGES"
+  ],
+  "contact": {
+    "address": "Minisfind Ethnic Apparels Pvt. Ltd., 42 Handloom Hub, Poolavapatti Ring Road, Tiruppur, Tamil Nadu 641602",
+    "phone": "+91 93767 87980",
+    "email": "support@minisfind.com",
+    "hours": "Monday – Saturday: 9:30 AM – 6:30 PM IST",
+    "social": {
+      "instagram": "https://instagram.com/minisfind_women",
+      "youtube": "https://youtube.com/@minisfind_women",
+      "pinterest": "https://pinterest.com/minisfind_ethnic",
+      "twitter": "https://x.com/minisfind"
+    }
+  },
+  "reelsHome": {
+    "landingBannerImage": "/images/landing-banner-silk-sarees.jpg",
+    "videosEyebrow": "WATCH & SHOP",
+    "videosHeading": "See it. Love it. Own it.",
+    "homeCategories": [
+      {
+        "id": "kurtis",
+        "name": "Kurtis",
+        "category": "kurtis",
+        "subKey": "ALL",
+        "image": "/images/model-scallop-yellow-saree.png",
+        "hidden": false
+      },
+      {
+        "id": "sarees",
+        "name": "Sarees",
+        "category": "sarees",
+        "subKey": "ALL",
+        "image": "/images/model-scallop-yellow-saree.png",
+        "hidden": false
+      },
+      {
+        "id": "accessories",
+        "name": "Accessories",
+        "category": "tops",
+        "subKey": "ALL",
+        "image": "/images/model-scallop-yellow-saree.png",
+        "hidden": false
+      },
+      {
+        "id": "tissue-silk",
+        "name": "Tissue Silk",
+        "category": "sarees",
+        "subKey": "tissue",
+        "image": "/images/model-scallop-yellow-saree.png",
+        "hidden": false
+      },
+      {
+        "id": "cloud-cotton",
+        "name": "Cloud Cotton",
+        "category": "kurtis",
+        "subKey": "cotton",
+        "image": "/images/model-scallop-yellow-saree.png",
+        "hidden": false
+      }
+    ],
+    "videos": [
+      {
+        "id": 1,
+        "title": "Premium Tissue Saree Accented with Sequin Shine",
+        "category": "SAREES • TISSUE",
+        "price": 2770,
+        "originalPrice": 4770,
+        "discount": "42% OFF",
+        "views": "58K",
+        "reelIndex": 1,
+        "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 2,
+        "title": "Blush Breeze Mul Cotton Saree",
+        "category": "SAREES • MULMUL",
+        "price": 2955,
+        "originalPrice": 5955,
+        "discount": "50% OFF",
+        "views": "87K",
+        "reelIndex": 2,
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 3,
+        "title": "Regal Split Elegance Handloom Tissue Cotton Saree",
+        "category": "SAREES • HANDLOOM",
+        "price": 2795,
+        "originalPrice": 4795,
+        "discount": "42% OFF",
+        "views": "1L",
+        "reelIndex": 3,
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 4,
+        "title": "Mul Tones – Vibrant Checks Edition Saree",
+        "category": "SAREES • CHECKS",
+        "price": 2885,
+        "originalPrice": 4995,
+        "discount": "42% OFF",
+        "views": "1.2L",
+        "reelIndex": 4,
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 5,
+        "title": "Threads of Joy – Multicolor Handloom Silk Saree",
+        "category": "SAREES • SILK",
+        "price": 2848,
+        "originalPrice": 3948,
+        "discount": "28% OFF",
+        "views": "44K",
+        "reelIndex": 5,
+        "image": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 6,
+        "title": "Peach Blossom Block Print Anarkali Kurti",
+        "category": "KURTIS • ANARKALI",
+        "price": 699,
+        "originalPrice": 1399,
+        "discount": "50% OFF",
+        "views": "95K",
+        "reelIndex": 6,
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 7,
+        "title": "Chanderi Zari Border Pure Cotton Saree",
+        "category": "SAREES • CHANDERI",
+        "price": 1499,
+        "originalPrice": 2999,
+        "discount": "50% OFF",
+        "views": "110K",
+        "reelIndex": 7,
+        "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 8,
+        "title": "Noor Velvet Embroidered Kurta Set",
+        "category": "KURTA SETS • VELVET",
+        "price": 2499,
+        "originalPrice": 4999,
+        "discount": "50% OFF",
+        "views": "78K",
+        "reelIndex": 8,
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 9,
+        "title": "Pastel Pink Floral Digital Print Organza Saree",
+        "category": "SAREES • ORGANZA",
+        "price": 999,
+        "originalPrice": 1999,
+        "discount": "50% OFF",
+        "views": "63K",
+        "reelIndex": 9,
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      },
+      {
+        "id": 10,
+        "title": "Gulabi Handcrafted Pure Silk Banarasi Saree",
+        "category": "SAREES • BANARASI",
+        "price": 3299,
+        "originalPrice": 5499,
+        "discount": "40% OFF",
+        "views": "1.5L",
+        "reelIndex": 10,
+        "image": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=800&auto=format&fit=crop",
+        "videoUrl": "",
+        "hidden": false
+      }
+    ],
+    "drawerMenus": [
+      {
+        "id": "kurtis",
+        "name": "Kurtis",
+        "mainCat": "kurtis",
+        "hidden": false,
+        "submenus": [
+          {
+            "label": "Single Kurtis / Daily Wear",
+            "key": "single",
+            "hidden": false
+          },
+          {
+            "label": "Anarkali & Flared Kurtis",
+            "key": "anarkali",
+            "hidden": false
+          },
+          {
+            "label": "College & Office Wear",
+            "key": "cotton",
+            "hidden": false
+          },
+          {
+            "label": "Festive Embroidered Kurtis",
+            "key": "chikankari",
+            "hidden": true
+          }
+        ]
+      },
+      {
+        "id": "sarees",
+        "name": "Sarees",
+        "mainCat": "sarees",
+        "hidden": false,
+        "submenus": [
+          {
+            "label": "Mulmul & Pure Cotton Sarees",
+            "key": "cotton",
+            "hidden": false
+          },
+          {
+            "label": "Tissue Silk & Soft Silk",
+            "key": "tissue",
+            "hidden": false
+          },
+          {
+            "label": "Organza & Georgette Prints",
+            "key": "organza",
+            "hidden": false
+          },
+          {
+            "label": "Mangalagiri & Mysore Silk",
+            "key": "mangalagiri",
+            "hidden": false
+          },
+          {
+            "label": "Kanchi Pattu & Zari Border",
+            "key": "zari",
+            "hidden": false
+          }
+        ]
+      },
+      {
+        "id": "accessories",
+        "name": "Accessories",
+        "mainCat": "tops",
+        "hidden": false,
+        "submenus": [
+          {
+            "label": "Handcrafted Dupattas & Stoles",
+            "key": "dupatta",
+            "hidden": false
+          },
+          {
+            "label": "Ethnic Jewellery & Jhumkas",
+            "key": "jewellery",
+            "hidden": false
+          },
+          {
+            "label": "Festive Potli Bags & Clutches",
+            "key": "potli",
+            "hidden": false
+          },
+          {
+            "label": "Indo-Western Short Tops",
+            "key": "peplum",
+            "hidden": false
+          }
+        ]
+      }
+    ],
+    "reelSubcategories": {
+      "kurtis": [
+        {
+          "label": "SINGLE",
+          "key": "single",
+          "hidden": false
+        },
+        {
+          "label": "CO-ORDS",
+          "key": "co-ord",
+          "hidden": false
+        },
+        {
+          "label": "3 PIECES",
+          "key": "suit",
+          "hidden": false
+        }
+      ],
+      "sareesPage1": [
+        {
+          "label": "COTTON",
+          "key": "cotton",
+          "hidden": false
+        },
+        {
+          "label": "SILK",
+          "key": "silk",
+          "hidden": false
+        },
+        {
+          "label": "TISSUE",
+          "key": "tissue",
+          "hidden": false
+        }
+      ],
+      "sareesPage2": [
+        {
+          "label": "MANGALGIRI",
+          "key": "mangalagiri",
+          "hidden": false
+        },
+        {
+          "label": "SEMI SILK",
+          "key": "semi-silk",
+          "hidden": false
+        },
+        {
+          "label": "KANCHI PATTU",
+          "key": "kanchi",
+          "hidden": false
+        }
+      ],
+      "accessories": [
+        {
+          "label": "DUPATTAS",
+          "key": "dupatta",
+          "hidden": false
+        },
+        {
+          "label": "JEWELLERY",
+          "key": "jewellery",
+          "hidden": false
+        },
+        {
+          "label": "POTLI BAGS",
+          "key": "potli",
+          "hidden": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "rev-1",
+    "productId": "kurti-peach-floral-anarkali",
+    "userName": "Ananya Mukherjee",
+    "userLocation": "Kolkata, WB",
+    "rating": 5,
+    "date": "2 days ago",
+    "title": "Absolutely gorgeous fabric & deep pockets!",
+    "comment": "The mulmul cotton is so soft and featherlight. I was pleasantly surprised to find real deep pockets on both sides that easily fit my phone! The peach color is exactly as shown in the picture.",
+    "userPhoto": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop",
+    "verified": true,
+    "hidden": false
+  },
+  {
+    "id": "rev-2",
+    "productId": "kurti-peach-floral-anarkali",
+    "userName": "Pooja Verma",
+    "userLocation": "New Delhi",
+    "rating": 5,
+    "date": "5 days ago",
+    "title": "Zero color bleed after 3 washes",
+    "comment": "Washed it twice already, no shrinkage or color fading at all. The Anarkali flare has an amazing twirl to it. Received so many compliments at my office Diwali party!",
+    "userPhoto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop",
+    "verified": true
+  },
+  {
+    "id": "rev-3",
+    "productId": "kurti-peach-floral-anarkali",
+    "userName": "Meera Krishnan",
+    "userLocation": "Chennai, TN",
+    "rating": 5,
+    "date": "1 week ago",
+    "title": "True to size & so comfortable in heat",
+    "comment": "The sizing chart was spot on. I got size L and it fits like a tailored dream. The breathable mulmul keeps you cool even during humid afternoons.",
+    "userPhoto": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop",
+    "verified": true
+  },
+  {
+    "id": "rev-4",
+    "productId": "suit-chanderi-emerald-set",
+    "userName": "Rhea Kapoor",
+    "userLocation": "Mumbai, MH",
+    "rating": 5,
+    "date": "3 days ago",
+    "title": "Looks like a 10K designer outfit!",
+    "comment": "The zari embroidery on the Chanderi silk is exquisite. The organza dupatta drapes so elegantly and the pants have an elastic back that makes sitting comfortable for hours.",
+    "userPhoto": "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400&auto=format&fit=crop",
+    "verified": true
+  },
+  {
+    "id": "rev-5",
+    "productId": "suit-chanderi-emerald-set",
+    "userName": "Sneha Roy",
+    "userLocation": "Bengaluru, KA",
+    "rating": 5,
+    "date": "1 week ago",
+    "title": "Perfect wedding guest attire",
+    "comment": "Wore this for my cousin's sangeet and felt so royal. The emerald green hue is breathtaking in evening lighting. Prompt 48h delivery too!",
+    "userPhoto": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
+    "verified": true
+  },
+  {
+    "id": "rev-6",
+    "productId": "dress-tiered-blockprint-sage",
+    "userName": "Tanvi Joshi",
+    "userLocation": "Pune, MH",
+    "rating": 5,
+    "date": "4 days ago",
+    "title": "Best vacation dress ever",
+    "comment": "The tiers fall so beautifully and the Liva rayon has a rich liquid drape. The side pockets are spacious and sturdy. Ordering the Coral Pink next!",
+    "userPhoto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop",
+    "verified": true
+  },
+  {
+    "id": "rev-7",
+    "productId": "saree-floral-organza-pink",
+    "userName": "Kavita Rao",
+    "userLocation": "Hyderabad, TS",
+    "rating": 5,
+    "date": "6 days ago",
+    "title": "Light as air organza!",
+    "comment": "The saree is so lightweight and easy to carry. The pastel pink shade and scalloped border look straight out of a Pinterest moodboard.",
+    "userPhoto": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop",
+    "verified": true
+  }
+]

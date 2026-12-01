@@ -1,0 +1,766 @@
+[
+  {
+    "id": "kurti-peach-floral-anarkali",
+    "slug": "peach-floral-block-print-anarkali-kurti",
+    "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
+    "category": "kurtis",
+    "price": 699,
+    "originalPrice": 1399,
+    "discountPercent": 50,
+    "rating": 4.9,
+    "reviewsCount": 420,
+    "badge": "BESTSELLER",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "isNewArrival": false,
+    "mainImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Peach Blossom",
+        "hex": "#ffb7a5",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Sage Green",
+        "hex": "#a3b18a",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Powder Blue",
+        "hex": "#90e0ef",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "description": "Breezy flared Anarkali silhouette tailored from 100% pure mulmul cotton with delicate gota patti detailing around the neckline and sleeves. Features two deep functional side pockets.",
+    "fabric": "100% Pure Breathable Mulmul Cotton with Pre-Shrunk Finish",
+    "care": "Gentle machine wash cold with mild detergent. Dry in shade to preserve natural dye vibrancy.",
+    "stockQuantity": 13
+  },
+  {
+    "id": "suit-chanderi-emerald-set",
+    "slug": "chanderi-zari-kurta-pant-dupatta-set-emerald",
+    "name": "3-Piece Chanderi Zari Kurta, Pant & Dupatta Set - Emerald Green",
+    "category": "churidars",
+    "price": 1499,
+    "originalPrice": 2999,
+    "discountPercent": 50,
+    "rating": 4.9,
+    "reviewsCount": 358,
+    "badge": "FESTIVE FAVORITE",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Emerald Green",
+        "hex": "#1b4d3e",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Rani Pink",
+        "hex": "#c2185b",
+        "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Mustard Gold",
+        "hex": "#e0a926",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "description": "Regal festive set featuring a straight Chanderi silk kurta with intricate gold zari embroidery, straight-cut cropped trousers with side pockets, and an ethereal sheer organza dupatta.",
+    "fabric": "Chanderi Silk Kurta with Butter Crepe Lining & Organza Dupatta",
+    "care": "Dry clean recommended for first wash. Subsequent gentle cold wash.",
+    "stockQuantity": 14
+  },
+  {
+    "id": "saree-floral-organza-pink",
+    "slug": "pastel-pink-floral-digital-print-organza-saree",
+    "name": "Pastel Pink Floral Digital Print Organza Saree",
+    "category": "sarees",
+    "price": 999,
+    "originalPrice": 1999,
+    "discountPercent": 50,
+    "rating": 4.8,
+    "reviewsCount": 215,
+    "badge": "TRENDING",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Blush Pink",
+        "hex": "#f8bbd0",
+        "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "productSlug": "pastel-pink-floral-digital-print-organza-saree"
+      },
+      {
+        "name": "Crimson Red",
+        "hex": "#b91c1c",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Teal Green",
+        "hex": "#0f766e",
+        "image": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "productSlug": "teal-green-foil-print-georgette-festive-saree"
+      },
+      {
+        "name": "Sage Mint",
+        "hex": "#86efac",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Royal Lavender",
+        "hex": "#c084fc",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Mustard Gold",
+        "hex": "#eab308",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Ivory Pearl",
+        "hex": "#fef3c7",
+        "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "productSlug": "ivory-chikankari-hand-embroidered-kurti"
+      }
+    ],
+    "sizes": [
+      "Free Size (5.5m + 0.8m Blouse)"
+    ],
+    "description": "Featherlight organza saree adorned with delicate water-color floral motifs and finished with a fine scalloped embroidered border. Includes unstitched matching blouse piece.",
+    "fabric": "Premium Semi-Sheer Organza Silk with Zari Edge",
+    "care": "Dry clean only. Store wrapped in a muslin cloth.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "dress-tiered-blockprint-sage",
+    "slug": "tiered-block-print-ethnic-maxi-dress-sage",
+    "name": "Tiered Floral Flared Ethnic Maxi Dress - Sage Green",
+    "category": "dresses",
+    "price": 899,
+    "originalPrice": 1799,
+    "discountPercent": 50,
+    "rating": 4.9,
+    "reviewsCount": 490,
+    "badge": "LIBAS EDIT",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Sage Green",
+        "hex": "#84a98c",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Coral Pink",
+        "hex": "#f48472",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Mustard Yellow",
+        "hex": "#f4a261",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "description": "A flowy tiered maxi dress with handcrafted Jaipur floral motifs, smocked waist detailing, and adjustable tie-up shoulder straps. Twirl-ready with deep side pockets.",
+    "fabric": "100% Breathable Liva Rayon (Zero Shrinkage)",
+    "care": "Machine wash cold inside-out. Warm iron on reverse.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "kurti-ivory-chikankari-straight",
+    "slug": "ivory-chikankari-hand-embroidered-kurti",
+    "name": "Lucknowi Chikankari Embroidered Kurta - Ivory White",
+    "category": "kurtis",
+    "price": 799,
+    "originalPrice": 1599,
+    "discountPercent": 50,
+    "rating": 4.9,
+    "reviewsCount": 380,
+    "badge": "POPULAR",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "isNewArrival": false,
+    "mainImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Ivory White",
+        "hex": "#fcfbf7",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Pastel Pink",
+        "hex": "#fce4ec",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Sky Blue",
+        "hex": "#e1f5fe",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "description": "Authentic shadow-work Chikankari thread embroidery on an ultra-soft mulmul cotton straight kurta. Includes attached inner lining for modesty and side slit pockets.",
+    "fabric": "Pure Mulmul Cotton with Soft Voile Inner Lining",
+    "care": "Hand wash or gentle cycle cold with like whites.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "top-peplum-indo-western-rust",
+    "slug": "peplum-indo-western-printed-tunic-rust",
+    "name": "Indo-Western Peplum Tunic Top - Rust Orange",
+    "category": "tops",
+    "price": 499,
+    "originalPrice": 899,
+    "discountPercent": 44,
+    "rating": 4.7,
+    "reviewsCount": 164,
+    "badge": "EVERYDAY WEAR",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Rust Orange",
+        "hex": "#c85a17",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Indigo Navy",
+        "hex": "#1b263b",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Olive Khaki",
+        "hex": "#588157",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Chic flared peplum top crafted from breathable cotton flex, featuring an empire waist silhouette and coconut shell buttons. Perfect paired with jeans, leggings, or cigarette pants.",
+    "fabric": "100% Breathable Cotton Flex",
+    "care": "Machine wash cold with like colors.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "legging-churidar-4way-stretch-black",
+    "slug": "4way-stretch-bio-washed-churidar-leggings-black",
+    "name": "4-Way Stretch Bio-Washed Churidar Leggings - Jet Black",
+    "category": "leggings",
+    "price": 399,
+    "originalPrice": 699,
+    "discountPercent": 43,
+    "rating": 4.8,
+    "reviewsCount": 512,
+    "badge": "ESSENTIAL",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "isNewArrival": false,
+    "mainImage": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Jet Black",
+        "hex": "#111111",
+        "image": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#ffffff",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Ruby Red",
+        "hex": "#9e1b32",
+        "image": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Golden Beige",
+        "hex": "#d4af37",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "Free Size (Fits 26 to 38 Waist)",
+      "Plus Size (Fits 40 to 46 Waist)"
+    ],
+    "description": "Crafted from 95% combed cotton and 5% Spandex for maximum flexibility and all-day shape retention. Ultra-soft elastic waistband that never pinches or leaves marks.",
+    "fabric": "210 GSM Combed Cotton-Spandex 4-Way Stretch",
+    "care": "Machine wash cold. Do not bleach.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "bottom-cotton-cigarette-pant",
+    "slug": "tailored-cotton-cigarette-pants-with-pockets-white",
+    "name": "Tailored Cotton Cigarette Pants with Pockets - Off White",
+    "category": "leggings",
+    "price": 599,
+    "originalPrice": 999,
+    "discountPercent": 40,
+    "rating": 4.8,
+    "reviewsCount": 240,
+    "badge": "MUST HAVE",
+    "isSoldOut": false,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Off White",
+        "hex": "#f7f7f2",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Pitch Black",
+        "hex": "#0a0a0b",
+        "image": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Warm Beige",
+        "hex": "#e5d3b3",
+        "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "description": "Tailored cigarette silhouette with a flat-front belt waist and elasticated back for all-day comfort. Designed with two deep side pockets and side ankle slits.",
+    "fabric": "100% Cotton Flex Weave with Zero Transparency",
+    "care": "Machine wash warm with like colors.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "suit-lavender-floral-pant-set",
+    "slug": "lavender-floral-cotton-kurta-pant-suit-set",
+    "name": "Lavender Floral Cotton Kurta & Pant Set with Chiffon Dupatta",
+    "category": "churidars",
+    "price": 1199,
+    "originalPrice": 2399,
+    "discountPercent": 50,
+    "rating": 4.9,
+    "reviewsCount": 310,
+    "badge": "POPULAR",
+    "isSoldOut": false,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Soft Lavender",
+        "hex": "#d8b4e2",
+        "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Powder Peach",
+        "hex": "#ffd1b3",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "description": "Summer floral printed straight kurta accompanied by matching straight trousers and a featherlight printed chiffon dupatta with tassel border.",
+    "fabric": "100% Combed Mulmul Cotton & Printed Chiffon Dupatta",
+    "care": "Cold wash gentle cycle.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "combo-twin-kurti-pack",
+    "slug": "daily-wear-cotton-kurti-duo-pack-of-2",
+    "name": "Daily Wear Cotton Kurti Duo (Value Pack of 2)",
+    "category": "combos",
+    "price": 1099,
+    "originalPrice": 2198,
+    "discountPercent": 50,
+    "rating": 4.9,
+    "reviewsCount": 460,
+    "badge": "VALUE COMBO",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "isNewArrival": false,
+    "mainImage": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Twin Pack: Indigo + Mustard",
+        "hex": "#1d3557",
+        "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "description": "Curated bundle of two essential straight-fit daily kurtas in Indigo blue and warm Mustard yellow. Crafted from breathable pre-shrunk cotton with practical side pockets.",
+    "fabric": "100% Pure Combed Cotton (Zero Shrinkage)",
+    "care": "Machine wash cold.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "plus-size-flared-kurta-set",
+    "slug": "plus-size-relaxed-flared-kurta-pant-set",
+    "name": "Plus Size Flared Kurta & Pant Set (2XL - 4XL)",
+    "category": "plus-size",
+    "price": 1399,
+    "originalPrice": 2699,
+    "discountPercent": 48,
+    "rating": 4.8,
+    "reviewsCount": 210,
+    "badge": "CURVY 2XL-4XL",
+    "isSoldOut": false,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "isNewArrival": true,
+    "mainImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Wine Maroon",
+        "hex": "#581845",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Royal Teal",
+        "hex": "#005f73",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "description": "Engineered specifically for curvy silhouettes with extra armhole ease, relaxed bust darting, and wide-leg comfortable pants that do not pull or ride up.",
+    "fabric": "Liva Certified Rayon Slub Fabric (Drape & Breathable)",
+    "care": "Gentle wash cold.",
+    "stockQuantity": 15
+  },
+  {
+    "id": "saree-teal-georgette-foil",
+    "slug": "teal-green-foil-print-georgette-festive-saree",
+    "name": "Teal Green Foil Print Georgette Festive Saree",
+    "category": "sarees",
+    "price": 899,
+    "originalPrice": 1799,
+    "discountPercent": 50,
+    "rating": 4.7,
+    "reviewsCount": 178,
+    "badge": "BESTSELLER",
+    "isSoldOut": false,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "isNewArrival": false,
+    "mainImage": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+    "hoverImage": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+    ],
+    "colors": [
+      {
+        "name": "Teal Green",
+        "hex": "#114b5f",
+        "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop"
+        ]
+      },
+      {
+        "name": "Ruby Red",
+        "hex": "#880d1e",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop"
+        ]
+      }
+    ],
+    "sizes": [
+      "Free Size (5.5m + Blouse)"
+    ],
+    "description": "Flowy shimmer georgette saree accented with micro-foil gold botanical motifs and a delicate gota lace hem. Soft on skin and effortless to drape.",
+    "fabric": "Soft Faux Georgette with Metallic Foil Motifs",
+    "care": "Gentle hand wash in cold water.",
+    "stockQuantity": 1,
+    "videoUrl": ""
+  }
+]
