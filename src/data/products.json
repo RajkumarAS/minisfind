@@ -4,9 +4,9 @@
     "slug": "peach-floral-block-print-anarkali-kurti",
     "name": "Floral Hand Block Print Anarkali Kurti - Peach Blossom",
     "category": "kurtis",
-    "price": 699,
+    "price": 1,
     "originalPrice": 1399,
-    "discountPercent": 50,
+    "discountPercent": 100,
     "rating": 4.9,
     "reviewsCount": 420,
     "badge": "BESTSELLER",
@@ -65,7 +65,8 @@
     "description": "Breezy flared Anarkali silhouette tailored from 100% pure mulmul cotton with delicate gota patti detailing around the neckline and sleeves. Features two deep functional side pockets.",
     "fabric": "100% Pure Breathable Mulmul Cotton with Pre-Shrunk Finish",
     "care": "Gentle machine wash cold with mild detergent. Dry in shade to preserve natural dye vibrancy.",
-    "stockQuantity": 12
+    "stockQuantity": 12,
+    "videoUrl": ""
   },
   {
     "id": "suit-chanderi-emerald-set",

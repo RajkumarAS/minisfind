@@ -85,6 +85,7 @@ export default function KwikCheckoutPage() {
   const [upiId, setUpiId] = useState('');
   const [utrNumber, setUtrNumber] = useState('');
   const [upiIdCopied, setUpiIdCopied] = useState(false);
+  const [upiLaunchStatus, setUpiLaunchStatus] = useState('');
   const [showQrModal, setShowQrModal] = useState(true);
   const [razorpayLive, setRazorpayLive] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -398,7 +399,86 @@ export default function KwikCheckoutPage() {
     }
   };
 
-  // Start Prepaid Razorpay Flow (or Direct UPI QR when Razorpay is on hold)
+  // Open installed UPI apps in strict priority: GPay -> PhonePe -> CRED -> Paytm (avoids WhatsApp upi:// hijack on iOS)
+  const openUpiAppWithPriority = (specificApp = null) => {
+    if (typeof window === 'undefined') return;
+    setUpiLaunchStatus('');
+    const params = `pa=priyayamini14@okicici&pn=yamini%20narasimhan&am=${finalTotal}&cu=INR&tn=MinisFind%20Order`;
+    const schemeMap = {
+      'G Pay': { name: 'Google Pay', url: `tez://upi/pay?${params}` },
+      'PhonePe': { name: 'PhonePe', url: `phonepe://pay?${params}` },
+      'CRED': { name: 'CRED', url: `credpay://upi/pay?${params}` },
+      'Paytm': { name: 'Paytm', url: `paytmmp://pay?${params}` },
+    };
+
+    const priorityQueue = specificApp && schemeMap[specificApp]
+      ? [schemeMap[specificApp]]
+      : [schemeMap['G Pay'], schemeMap['PhonePe'], schemeMap['CRED'], schemeMap['Paytm']];
+
+    let stepIndex = 0;
+    let timerId = null;
+    let switchedAway = false;
+
+    const cleanup = () => {
+      switchedAway = true;
+      if (timerId) clearTimeout(timerId);
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', onHide);
+      window.removeEventListener('blur', onHide);
+    };
+
+    const onHide = () => {
+      if (document.hidden || document.visibilityState === 'hidden') {
+        cleanup();
+      } else {
+        // Window blurred because native iOS/Android app prompt opened
+        switchedAway = true;
+        if (timerId) clearTimeout(timerId);
+      }
+    };
+
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', onHide);
+    window.addEventListener('blur', onHide);
+
+    const tryNext = () => {
+      if (switchedAway || stepIndex >= priorityQueue.length) {
+        if (!switchedAway && stepIndex >= priorityQueue.length) {
+          cleanup();
+          setUpiLaunchStatus(
+            'Could not auto-open GPay / PhonePe / CRED. Please scan the QR code above or tap Copy UPI ID.'
+          );
+        }
+        return;
+      }
+
+      const target = priorityQueue[stepIndex];
+      setUpiLaunchStatus(`Opening ${target.name}...`);
+      window.location.href = target.url;
+      stepIndex += 1;
+
+      if (stepIndex < priorityQueue.length) {
+        timerId = setTimeout(() => {
+          if (!switchedAway && !document.hidden) {
+            tryNext();
+          }
+        }, 1250);
+      } else {
+        timerId = setTimeout(() => {
+          if (!switchedAway && !document.hidden) {
+            cleanup();
+            setUpiLaunchStatus(
+              `If ${target.name} did not open, scan the QR code above or tap Copy UPI ID.`
+            );
+          }
+        }, 1600);
+      }
+    };
+
+    tryNext();
+  };
+
+  // Start Prepaid Razorpay Flow (or Direct UPI App Launch when Razorpay is on hold)
   const startRazorpayCheckout = async (preferredMethodLabel = 'Prepaid') => {
     setPaymentError('');
     if (cart.length === 0) return;
@@ -412,6 +492,11 @@ export default function KwikCheckoutPage() {
 
     if (!razorpayLive) {
       setShowQrModal(true);
+      if (preferredMethodLabel.includes('G Pay')) openUpiAppWithPriority('G Pay');
+      else if (preferredMethodLabel.includes('PhonePe')) openUpiAppWithPriority('PhonePe');
+      else if (preferredMethodLabel.includes('CRED')) openUpiAppWithPriority('CRED');
+      else if (preferredMethodLabel.includes('Paytm')) openUpiAppWithPriority('Paytm');
+      else openUpiAppWithPriority(null);
       return;
     }
 
@@ -1165,13 +1250,20 @@ export default function KwikCheckoutPage() {
                         </button>
                       </div>
 
-                      <a
-                        href={`upi://pay?pa=priyayamini14@okicici&pn=yamini%20narasimhan&am=${finalTotal}&cu=INR&tn=MinisFind%20Order`}
-                        className="w-full py-2.5 rounded-xl border border-[#C9305C] bg-rose-50 hover:bg-rose-100 text-[#C9305C] text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      <button
+                        type="button"
+                        onClick={() => openUpiAppWithPriority(null)}
+                        className="w-full py-2.5 rounded-xl border border-[#C9305C] bg-rose-50 hover:bg-rose-100 text-[#C9305C] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                       >
                         <Smartphone className="w-4 h-4" />
-                        <span>Open Installed UPI App to Pay ₹{finalTotal}</span>
-                      </a>
+                        <span>Open Installed UPI App (GPay / PhonePe / CRED)</span>
+                      </button>
+
+                      {upiLaunchStatus && (
+                        <p className="text-[11px] font-semibold text-gray-600 text-center">
+                          {upiLaunchStatus}
+                        </p>
+                      )}
 
                       <div className="w-full pt-2 border-t border-gray-100 space-y-2.5 text-left">
                         <label className="text-[11px] font-bold text-gray-700 block">
