@@ -34,7 +34,6 @@ import {
 } from 'lucide-react';
 import initialProducts from '@/data/products.json';
 import BannerEditor from '@/components/admin/BannerEditor';
-import ReelHomeCmsEditor from '@/components/admin/ReelHomeCmsEditor';
 import ReviewManager from '@/components/admin/ReviewManager';
 import CustomerManager from '@/components/admin/CustomerManager';
 import WhatsAppWebhookManager from '@/components/admin/WhatsAppWebhookManager';
@@ -689,7 +688,6 @@ export default function AdminDashboardPage() {
   ];
 
   const CHANNEL_ITEMS = [
-    { id: 'reels-cms', label: 'Online Store • Reels & Menus', icon: Store },
     { id: 'banners', label: 'Banners & Hero Editor', icon: Sparkles },
     { id: 'whatsapp', label: 'Messaging • WhatsApp', icon: MessageCircle },
     { id: 'storage', label: 'Database & Image Storage', icon: Database },
@@ -1245,12 +1243,7 @@ export default function AdminDashboardPage() {
             {/* ==================== 5. REVIEWS PAGE ==================== */}
             {activeSection === 'reviews' && <ReviewManager showToast={showToast} />}
 
-            {/* ==================== 6. ONLINE STORE — REELS, CATEGORIES & MENUS ==================== */}
-            {activeSection === 'reels-cms' && (
-              <ReelHomeCmsEditor showToast={showToast} products={products} />
-            )}
-
-            {/* ==================== 7. ONLINE STORE — BANNERS & HERO ==================== */}
+            {/* ==================== 6. ONLINE STORE — BANNERS & HERO ==================== */}
             {activeSection === 'banners' && <BannerEditor showToast={showToast} />}
 
             {/* ==================== 8. MESSAGING & WHATSAPP ==================== */}

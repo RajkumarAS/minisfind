@@ -755,6 +755,10 @@
       "L",
       "XL",
       "XXL"
-    ]
+    ],
+    "showTimerBanner": true,
+    "timerHours": 8,
+    "timerCtaText": "SHOP NOW",
+    "timerCtaLink": "/collections/all"
   }
 }

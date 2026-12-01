@@ -117,6 +117,9 @@ export default function KoskiiHome() {
     'Save More ! Use: FLASH5 for extra 5% discount on ₹1990+'
   );
   const [saleTitleText, setSaleTitleText] = useState('Festive Special');
+  const [showTimerBanner, setShowTimerBanner] = useState(true);
+  const [timerCtaText, setTimerCtaText] = useState('SHOP NOW');
+  const [timerCtaLink, setTimerCtaLink] = useState('/collections/all');
   const [heroSlide, setHeroSlide] = useState(0);
   const [reviewModalProduct, setReviewModalProduct] = useState(null);
 
@@ -166,6 +169,12 @@ export default function KoskiiHome() {
           }
           if (kh.promoBanner) setPromoBannerText(kh.promoBanner);
           if (kh.saleTitle) setSaleTitleText(kh.saleTitle);
+          if (kh.showTimerBanner !== undefined) setShowTimerBanner(Boolean(kh.showTimerBanner));
+          if (kh.timerCtaText) setTimerCtaText(kh.timerCtaText);
+          if (kh.timerCtaLink) setTimerCtaLink(kh.timerCtaLink);
+          if (kh.timerHours) {
+            setSecondsLeft(Math.max(1, Number(kh.timerHours)) * 3600 - 545);
+          }
         }
         if (Array.isArray(cfg.heroSlides) && cfg.heroSlides.length > 0) {
           const validCustomSlides = cfg.heroSlides.filter(
@@ -176,7 +185,8 @@ export default function KoskiiHome() {
               validCustomSlides.map((s, idx) => ({
                 id: s.id || `slide-${idx}`,
                 title: s.headline || DEFAULT_BANNERS[idx % DEFAULT_BANNERS.length].title,
-                image: s.mobileImage || s.image,
+                image: s.image || s.mobileImage,
+                mobileImage: s.mobileImage || s.image,
                 href: s.ctaLink || '/collections/all',
               }))
             );
@@ -200,16 +210,20 @@ export default function KoskiiHome() {
 
   return (
     <main className="bg-white pb-20 lg:pb-8">
-      {/* 1. FULL-BLEED KOSKII HERO CAROUSEL (Clean Visual Banner — Zero Text/Button Overlay) */}
-      <section className="relative w-full overflow-hidden bg-[#1D0C10]">
+      {/* 1. FULL-BLEED KOSKII HERO CAROUSEL (True Original Color & Quality — Zero Dark Filter / Compression) */}
+      <section className="relative w-full overflow-hidden bg-white">
         <div className="relative w-full h-[560px] sm:h-[620px] lg:h-[680px]">
           <Link href={activeBanner.href} className="block w-full h-full">
             <img
-              src={activeBanner.image}
+              src={activeBanner.mobileImage || activeBanner.image}
               alt={activeBanner.title}
-              className="w-full h-full object-cover object-top transition-all duration-700"
+              className="lg:hidden w-full h-full object-cover object-top"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/20 pointer-events-none" />
+            <img
+              src={activeBanner.image || activeBanner.mobileImage}
+              alt={activeBanner.title}
+              className="hidden lg:block w-full h-full object-cover object-top"
+            />
           </Link>
 
           {/* Desktop Carousel Arrows */}
@@ -250,32 +264,34 @@ export default function KoskiiHome() {
           {promoBannerText}
         </div>
 
-        <div className="bg-[#151213] text-white py-2.5 px-3 flex items-center justify-center gap-3 sm:gap-6">
-          <span className="font-serif-editorial italic text-sm sm:text-base text-[#FC6295] leading-none">
-            {saleTitleText}
-          </span>
-
-          <div className="flex flex-col items-center leading-tight">
-            <span className="text-[8.5px] uppercase tracking-[0.16em] text-white/75">
-              SALE ENDS IN
+        {showTimerBanner && (
+          <div className="bg-[#151213] text-white py-2.5 px-3 flex items-center justify-center gap-3 sm:gap-6">
+            <span className="font-serif-editorial italic text-sm sm:text-base text-[#FC6295] leading-none">
+              {saleTitleText}
             </span>
-            <div className="font-mono text-sm sm:text-base font-bold tracking-wider">
-              {hrs} : {mins} : {secs}
-            </div>
-            <div className="flex gap-4 text-[7.5px] text-white/60 uppercase tracking-widest">
-              <span>HRS</span>
-              <span>MIN</span>
-              <span>SEC</span>
-            </div>
-          </div>
 
-          <Link
-            href="/collections/all"
-            className="bg-[#FC6295] hover:bg-[#e14b7d] text-white text-[10px] sm:text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-none inline-flex items-center gap-1 transition"
-          >
-            SHOP NOW <ChevronRight className="w-3 h-3" />
-          </Link>
-        </div>
+            <div className="flex flex-col items-center leading-tight">
+              <span className="text-[8.5px] uppercase tracking-[0.16em] text-white/75">
+                SALE ENDS IN
+              </span>
+              <div className="font-mono text-sm sm:text-base font-bold tracking-wider">
+                {hrs} : {mins} : {secs}
+              </div>
+              <div className="flex gap-4 text-[7.5px] text-white/60 uppercase tracking-widest">
+                <span>HRS</span>
+                <span>MIN</span>
+                <span>SEC</span>
+              </div>
+            </div>
+
+            <Link
+              href={timerCtaLink}
+              className="bg-[#FC6295] hover:bg-[#e14b7d] text-white text-[10px] sm:text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-none inline-flex items-center gap-1 transition"
+            >
+              {timerCtaText} <ChevronRight className="w-3 h-3" />
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* 3. EXACT KOSKII SCALLOPED CATEGORY STRIP (Pure white cutouts, 4-across mobile) */}
